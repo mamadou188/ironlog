@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090b0b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>IRONLOG STUDIO 4.0.1 — Training Logbook</title><style>:root{color-scheme:dark;--bg:#090b0b;--surface:#111616;--panel:#151b1a;--panel2:#1a211f;--line:#27302d;--txt:#f6f8f2;--dim:#88938e;--dim2:#b4beb7;--lime:#d6fc66;--lime-soft:rgba(214,252,102,.10);--danger:#ff888a;--radius:23px;--shadow:0 24px 60px rgba(0,0,0,.18)}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090b0b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>IRONLOG STUDIO 4.0.2 — Training Logbook</title><style>:root{color-scheme:dark;--bg:#090b0b;--surface:#111616;--panel:#151b1a;--panel2:#1a211f;--line:#27302d;--txt:#f6f8f2;--dim:#88938e;--dim2:#b4beb7;--lime:#d6fc66;--lime-soft:rgba(214,252,102,.10);--danger:#ff888a;--radius:23px;--shadow:0 24px 60px rgba(0,0,0,.18)}
 :root[data-theme=ice]{--lime:#8de5f1;--lime-soft:rgba(141,229,241,.10)}
 :root[data-theme=rose]{--lime:#f9acbd;--lime-soft:rgba(249,172,189,.11)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;color:var(--txt);background:var(--bg);font:15px/1.5 -apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',sans-serif;min-height:100vh;overflow-x:hidden}body:before{content:"";position:fixed;inset:-30vh -30vw auto;min-height:55vh;pointer-events:none;background:radial-gradient(ellipse at 67% 3%,rgba(137,168,104,.075),transparent 55%);z-index:0}button,input,select,textarea{font:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--lime);outline-offset:2px}input,select,textarea{background:#0e1312;color:var(--txt);border:1px solid #34403b;border-radius:13px;padding:13px 14px;min-width:0;width:100%;font-size:16px;transition:border-color .18s,background .18s}input:focus,select:focus,textarea:focus{border-color:var(--lime);background:#111a16;outline:none}input[type=checkbox]{width:auto;accent-color:var(--lime)}input[type=date]{color-scheme:dark}input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}input[type=number]{-moz-appearance:textfield}textarea{resize:vertical}::selection{background:var(--lime);color:#0d100b}
@@ -204,8 +204,84 @@ input,select,textarea,button{max-width:100%}
  .order-buttons{margin-left:auto}
 }
 
+/* 4.0.2 — explicit mobile tracks and shrinkable card contents (including iOS). */
+html,body{width:100%;max-width:100%;margin:0}
+main,.site-header{box-sizing:border-box;width:100%;max-width:970px;min-width:0}
+.page,.card,.logbook-controls,.program-card,.workout,.session-form,.history-controls,.session-card,.calendar,.v3-panel,.sheet,.studio-modal-panel{box-sizing:border-box;min-inline-size:0;max-inline-size:100%}
+.logbook-controls{display:grid;grid-template-columns:minmax(0,1fr);width:100%;max-width:100%;min-width:0}
+.logbook-controls>div,.logbook-controls>p,.logbook-controls .field,.month-nav,.day-tabs,.session-tabs{width:100%;min-width:0;max-width:100%;min-inline-size:0;max-inline-size:100%}
+.logbook-controls select,.session-form input,.session-form textarea,.field select,.field input:not([type=checkbox]),.field textarea{box-sizing:border-box;width:100%;max-width:100%;min-width:0;min-inline-size:0;max-inline-size:100%}
+.logbook-controls select{display:block;text-overflow:ellipsis;overflow:hidden}
+.month-nav{grid-template-columns:40px minmax(0,1fr) 40px;gap:6px}
+.month-nav button{width:100%;min-width:0}
+.day-tabs,.session-tabs{display:grid;overflow:visible;min-width:0;max-width:100%}
+.day-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+.session-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+.day-tab,.session-tab,.session-tab.add-slot{width:100%;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}
+.session-tab small{font-size:10px}
+.session-fields,.filter-row,.hero-actions,.home-lower,.dashboard-columns,.detail-set,.detail-metrics,.finish-wrap{min-width:0;max-width:100%}
+.session-fields>*,.filter-row>*,.hero-actions>*,.home-lower>*,.dashboard-columns>*,.detail-set>*,.detail-metrics>*,.finish-wrap>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.detail-set{grid-template-columns:repeat(3,minmax(0,1fr))}
+.session-form .session-fields{grid-template-columns:minmax(0,1fr) minmax(0,170px)}
+.session-head>*{min-width:0;max-width:100%}
+.session-head h1{overflow-wrap:break-word}
+.section-heading>*{min-width:0;max-width:100%}
+.logo-group{min-width:0;flex:1}
+.header-right{flex:none}
+.brand{min-width:0;overflow-wrap:normal}
+.brand span{white-space:nowrap}
+.card .row,.workout .row,.program-card .row{flex-wrap:wrap;min-width:0}
+.card .row>*,.workout .row>*,.program-card .row>*{max-width:100%;min-width:0;overflow-wrap:anywhere}
+.workout-header{flex-wrap:wrap}
+.workout-header .actions{max-width:100%;min-width:0}
+.workout-header .name-block{min-width:0;flex:1 1 110px}
+.last-performance{flex-wrap:wrap;min-width:0;max-width:100%}
+.v4-setgrid{width:100%;max-width:100%;min-width:0;grid-template-columns:20px minmax(0,1.15fr) minmax(0,1fr) minmax(0,.85fr) 26px 23px;gap:5px}
+.v4-setgrid>*{min-width:0;max-width:100%;box-sizing:border-box}
+.v4-setgrid .previous-set{white-space:normal;overflow-wrap:anywhere}
+.v4-setgrid .btn{width:100%;min-width:0}
+.v4-setgrid .done{justify-self:center;margin:0}
+.sheet-toolbar h2,.studio-modal-panel h2{min-width:0;overflow-wrap:anywhere}
+.order-item,.order-name,.order-name-button,.add-program-row,.sheet-footer-sticky,.studio-modal-actions{min-width:0;max-width:100%}
+.order-buttons{flex:0 0 auto}
+.order-name button{max-width:100%}
+#liveTimerBar{max-width:calc(100% - 24px);flex-wrap:wrap}
+nav{width:100%;max-width:100%}
+nav button{min-width:0;overflow-wrap:anywhere}
+@media(max-width:600px){
+  main{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+  .site-header{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+  .logbook-controls{padding:12px}
+  .day-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .session-tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .session-form .session-fields{grid-template-columns:minmax(0,1fr);gap:12px}
+  .session-fields input[type=date]{display:block;width:100%;min-width:0;max-width:100%;min-height:46px}
+  .session-fields input[type=date]::-webkit-date-and-time-value{text-align:left;max-width:100%;margin:0}
+  .brand span{display:block;margin:5px 0 0;letter-spacing:1px;font-size:9px}
+  .timer-presets{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .history-controls{grid-template-columns:minmax(0,1fr)}
+  .home-lower,.dashboard-columns{grid-template-columns:minmax(0,1fr)}
+  .template-tile,.metric{min-width:0;padding-inline:10px}
+}
+@media(max-width:365px){
+  .logbook-controls{padding:10px}
+  .session-tabs{gap:4px}
+  .day-tab{padding-inline:5px}
+  .session-tab{gap:2px;font-size:14px}
+  .v4-setgrid{grid-template-columns:16px minmax(0,1.1fr) minmax(0,1fr) minmax(0,.85fr) 23px 21px;gap:3px}
+  .v4-setgrid.head{font-size:8px}
+  .v4-setgrid .done{width:21px;height:21px}
+  .workout-header .btn{min-width:40px}
+  .workout-header .actions{gap:4px}
+  .detail-metrics{gap:4px}
+  .detail-metrics>div{padding-inline:4px}
+  .hist-toolbar .actions{width:100%}
+  .sheet-footer-sticky,.studio-modal-actions{flex-wrap:wrap}
+  .sheet-footer-sticky>.btn,.studio-modal-actions>.btn{flex:1 1 100px}
+}
+
 </style></head><body><header class="site-header">
-  <div class="logo-group"><div class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11M4 5l2-2 3 3-3 3-3-3 1-1m14 14 2-2-3-3-3 3 3 3 1-1M5 4 4 5m15 15 1-1"/></svg></div><div><div class="brand">IRON<b>LOG</b><span>STUDIO 4</span></div><div class="brand-caption">THE WORK IS THE REWARD</div></div></div>
+  <div class="logo-group"><div class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11M4 5l2-2 3 3-3 3-3-3 1-1m14 14 2-2-3-3-3 3 3 3 1-1M5 4 4 5m15 15 1-1"/></svg></div><div><div class="brand">IRON<b>LOG</b><span>STUDIO 4.0.2</span></div><div class="brand-caption">THE WORK IS THE REWARD</div></div></div>
   <div class="header-right"><span class="top-status"><span class="status-dot"></span> PRIVATE / OFFLINE</span><button aria-label="Open settings" class="round-btn" onclick="go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.9 1.9 0 0 0 .4 2.1l-1.7 1.7a1.9 1.9 0 0 0-2.1-.4c-.5.3-.8.8-.8 1.4v1h-2.4v-1c0-.6-.4-1.1-.9-1.3a1.9 1.9 0 0 0-2.1.3l-1.7-1.7a1.9 1.9 0 0 0 .4-2.1c-.3-.5-.8-.8-1.4-.8H6v-2.4h1c.6 0 1.1-.4 1.3-.9a1.9 1.9 0 0 0-.3-2.1l1.7-1.7a1.9 1.9 0 0 0 2.1.4c.5-.3.8-.8.8-1.4V5h2.4v1c0 .6.4 1.1.9 1.3a1.9 1.9 0 0 0 2.1-.3l1.7 1.7a1.9 1.9 0 0 0-.4 2.1c.3.5.8.8 1.4.8H22V14h-1c-.6 0-1.1.4-1.3.9Z" transform="translate(-1 -1) scale(.95)"/></svg></button></div>
 </header>
 <main>
@@ -243,7 +319,7 @@ input,select,textarea,button{max-width:100%}
 <section id="progress" class="page hide"><div class="page-head"><h1>Progress</h1><p>Review your strength, volume and personal records.</p></div><div class="card"><div class="section-heading" style="margin:0 0 9px"><h2>Exercise analysis</h2><span class="pill neutral">STRENGTH</span></div><div class="field"><label for="progressExercise">Choose an exercise</label><select id="progressExercise" onchange="renderProgress()"></select></div><div class="actions"><button class="btn small" onclick="if($('progressExercise').value)openExerciseHistory($('progressExercise').value)">Full exercise history</button><button class="btn small" onclick="openLibrary()">Exercise library</button></div><div id="progressContent"></div></div><div class="section-heading"><h2>Training volume</h2><small>Recent sessions</small></div><div class="card" id="volumeChart"></div><div class="section-heading"><h2>Personal records</h2><small>Estimated strength</small></div><div class="card" id="prList"></div></section>
 <section id="programs" class="page hide"><div class="page-head"><h1>Training plans</h1><p>Build your training days. Open a day to log its current monthly session.</p></div><div class="card"><div class="field"><label for="programPlan">Active training plan</label><div class="logbook-plan-actions"><select id="programPlan" onchange="switchPlan(this.value)"></select><button class="btn small" onclick="editPlan()">Edit</button></div></div><button class="btn full" onclick="createPlan()">＋ New training plan</button></div><div class="section-heading"><h2>Training days</h2></div><div id="programList"></div><button class="btn full primary" style="margin-top:12px" onclick="addTemplate()">＋ Add training day</button><button class="btn full" style="margin-top:12px" onclick="openLibrary()">Exercise library · rename / link histories</button></section>
 <section id="settings" class="page hide"><div class="page-head"><h1>Settings</h1><p>Appearance, preferences and backups.</p></div><div class="card"><h2>Look & feel</h2><div class="field"><label for="theme">Accent color</label><select id="theme" onchange="changeTheme()"><option value="acid">Electric lime</option><option value="ice">Arctic blue</option><option value="rose">Soft rose</option></select></div><div class="field"><label for="unit">Weight unit</label><select id="unit" onchange="changeUnit()"><option value="kg">Kilograms (kg)</option><option value="lb">Pounds (lb)</option></select><p class="muted">New workouts use the selected unit. Existing workouts retain their original units and numbers.</p></div></div><div class="card"><h2>Exercises</h2><p class="muted">Rename movements or link old names to preserve one continuous exercise history.</p><button class="btn full" onclick="openLibrary()">Manage exercise library</button></div><div class="card"><h2>Keep your progress safe</h2><p class="muted">Your sessions are stored locally in this browser or file viewer. Documents by Readdle might not preserve this storage when opening local HTML files. Keep an external backup.</p><div class="actions data-actions" style="margin:18px 0"><button class="btn primary" onclick="exportJSON()">↓ Backup JSON</button><button class="btn" onclick="exportCSV()">↓ Export CSV</button></div><div class="field"><label for="importFile">Restore from backup (JSON)</label><input type="file" id="importFile" accept=".json,application/json,text/plain" onchange="importJSON(event)"></div><div class="info-banner">Want to bring in your original IRONLOG or Workout Log PR data? Use its export and import the backup here. Local browser migration is also supported when both versions share storage.</div><button class="btn full ghost" style="margin-top:12px" onclick="migrateLocal()">↺ Detect older app data</button>
-<details class="portable-backup"><summary>Alternative: Copy / paste a text backup</summary><p class="muted">Use this when Documents doesn't allow JSON downloads. Copy the entire text to Notes or another safe location.</p><button class="btn full" onclick="showTextBackup()">Generate text backup</button><textarea id="textBackup" rows="5" readonly aria-label="Text backup" placeholder="Your backup text will appear here" style="margin-top:10px;font-size:12px"></textarea><button class="btn small" style="margin-top:7px" onclick="copyTextBackup()">Copy backup text</button><div class="field"><label for="pasteBackup">Restore from pasted text</label><textarea id="pasteBackup" rows="4" placeholder="Paste saved JSON here" style="font-size:12px"></textarea></div><button class="btn full ghost" onclick="restoreTextBackup()">Restore pasted backup</button></details></div><div class="card"><h2>Reset studio</h2><p class="muted">Permanently removes workouts, training templates, and draft from this app. Export your backup first.</p><button class="btn danger full" onclick="erase()">Delete all studio data</button></div><div class="muted" style="text-align:center;padding:18px">IRONLOG STUDIO · v4.0.1<br>Made for the discipline. No cloud account required.</div></section>
+<details class="portable-backup"><summary>Alternative: Copy / paste a text backup</summary><p class="muted">Use this when Documents doesn't allow JSON downloads. Copy the entire text to Notes or another safe location.</p><button class="btn full" onclick="showTextBackup()">Generate text backup</button><textarea id="textBackup" rows="5" readonly aria-label="Text backup" placeholder="Your backup text will appear here" style="margin-top:10px;font-size:12px"></textarea><button class="btn small" style="margin-top:7px" onclick="copyTextBackup()">Copy backup text</button><div class="field"><label for="pasteBackup">Restore from pasted text</label><textarea id="pasteBackup" rows="4" placeholder="Paste saved JSON here" style="font-size:12px"></textarea></div><button class="btn full ghost" onclick="restoreTextBackup()">Restore pasted backup</button></details></div><div class="card"><h2>Reset studio</h2><p class="muted">Permanently removes workouts, training templates, and draft from this app. Export your backup first.</p><button class="btn danger full" onclick="erase()">Delete all studio data</button></div><div class="muted" style="text-align:center;padding:18px">IRONLOG STUDIO · v4.0.2<br>Made for the discipline. No cloud account required.</div></section>
 </main>
 <nav aria-label="Main navigation">
 <button id="nav-home" class="active" onclick="go('home')" aria-label="Dashboard"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Home</button>
