@@ -7,8 +7,8 @@
 (async()=>{
 const widths=[320,360,375,390,414,430,600,768,1024];
 const res=document.getElementById('results'),summary=document.getElementById('summary');
-const source=await fetch('./index.html?v=4.0.2&layoutqa='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('App HTTP '+r.status);return r.text()});
-if(!source.includes('IRONLOG STUDIO 4.0.2 — Training Logbook')){summary.textContent='Waiting for version 4.0.2 to become available';return;}
+const source=await fetch('./index.html?layoutqa='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('App HTTP '+r.status);return r.text()});
+if(!source.includes('Training Logbook')||!source.includes('logbook-controls')){summary.textContent='Unable to load current IRONLOG app';return;}
 const d=new Date();let date=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 const oldDate=date.slice(0,8)+'01';
 const long='Overhead Cable Triceps Extensions — long custom exercise name';
