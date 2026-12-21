@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090b0b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>IRONLOG STUDIO 2.1 — Training Journal</title><style>:root{color-scheme:dark;--bg:#090b0b;--surface:#111616;--panel:#151b1a;--panel2:#1a211f;--line:#27302d;--txt:#f6f8f2;--dim:#88938e;--dim2:#b4beb7;--lime:#d6fc66;--lime-soft:rgba(214,252,102,.10);--danger:#ff888a;--radius:23px;--shadow:0 24px 60px rgba(0,0,0,.18)}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090b0b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>IRONLOG STUDIO 3.0 — Training Journal</title><style>:root{color-scheme:dark;--bg:#090b0b;--surface:#111616;--panel:#151b1a;--panel2:#1a211f;--line:#27302d;--txt:#f6f8f2;--dim:#88938e;--dim2:#b4beb7;--lime:#d6fc66;--lime-soft:rgba(214,252,102,.10);--danger:#ff888a;--radius:23px;--shadow:0 24px 60px rgba(0,0,0,.18)}
 :root[data-theme=ice]{--lime:#8de5f1;--lime-soft:rgba(141,229,241,.10)}
 :root[data-theme=rose]{--lime:#f9acbd;--lime-soft:rgba(249,172,189,.11)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;color:var(--txt);background:var(--bg);font:15px/1.5 -apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',sans-serif;min-height:100vh;overflow-x:hidden}body:before{content:"";position:fixed;inset:-30vh -30vw auto;min-height:55vh;pointer-events:none;background:radial-gradient(ellipse at 67% 3%,rgba(137,168,104,.075),transparent 55%);z-index:0}button,input,select,textarea{font:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--lime);outline-offset:2px}input,select,textarea{background:#0e1312;color:var(--txt);border:1px solid #34403b;border-radius:13px;padding:13px 14px;min-width:0;width:100%;font-size:16px;transition:border-color .18s,background .18s}input:focus,select:focus,textarea:focus{border-color:var(--lime);background:#111a16;outline:none}input[type=checkbox]{width:auto;accent-color:var(--lime)}input[type=date]{color-scheme:dark}input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}input[type=number]{-moz-appearance:textfield}textarea{resize:vertical}::selection{background:var(--lime);color:#0d100b}
@@ -28,37 +28,120 @@
 .studio-modal-panel .field textarea{min-height:120px}
 .studio-modal-actions{display:flex;gap:10px;margin-top:20px}.studio-modal-actions button{flex:1;min-width:0;min-height:48px}
 .studio-modal .eyebrow{font-size:10px}
+/* Studio 3 · mobile-first refinement */
+:root{--bg:#0c100f;--surface:#141917;--panel:#171d1a;--panel2:#202823;--line:#303a33;--dim:#99a59e;--dim2:#c4cec6;--txt:#f2f5ef;--radius:20px}
+body:before{display:none}
+body{font-size:15px;line-height:1.45}
+.site-header{padding-top:max(17px,env(safe-area-inset-top));padding-bottom:14px}
+.brand{font-size:22px;letter-spacing:-1px}
+.brand-caption{display:none}
+.brand span{font-size:9px;letter-spacing:1.2px;margin-left:6px}
+.top-status{display:none}
+.round-btn{width:44px;height:44px}
+main{max-width:850px}
+.page-head{margin:14px 0 18px}.page-head h1{font-size:34px;letter-spacing:-1.5px;margin:0;line-height:1.13}.page-head p{font-size:14px}
+.section-heading{margin-top:24px}.section-heading h2{font-size:20px}.section-heading button{font-size:13px;min-height:44px}
+.hero{background:radial-gradient(ellipse at 100% 0,rgba(214,252,102,.13),transparent 66%),#17241b;border:1px solid #3a5039;padding:21px;min-height:auto}
+.hero:after,.hero-ring,.hero-micro{display:none}
+.hero-kicker{font-size:12px;letter-spacing:0;color:var(--dim2);font-weight:600}
+.hero-kicker:before{display:none}
+.hero h1{font-size:36px;letter-spacing:-1.6px;line-height:1.13;margin:10px 0 8px}
+.hero p{font-size:13px;max-width:none;margin:0 0 17px}
+.hero-actions{display:grid;grid-template-columns:1.35fr 1fr;gap:8px}.hero .btn{min-width:0;width:100%;padding-inline:10px}
+.dashboard-columns{display:block}.home-lower{display:grid;gap:4px}
+.metric{background:#151c18;padding:14px 12px;border-radius:16px}.metric strong{font-size:24px;overflow-wrap:anywhere}.metric-icon{margin-bottom:9px}
+.card{background:#171d1a;box-shadow:none;border-radius:20px}
+.template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.template-tile{background:#171e19;border-color:#323e35;min-height:87px;padding:13px 14px;justify-content:center;gap:4px}.template-tile:before,.template-number{display:none}.template-tile .template-name{display:block;max-width:calc(100% - 21px);font-size:16px;line-height:1.25}
+.template-arrow{right:12px;bottom:auto;top:50%;transform:translateY(-50%)}.template-meta{font-size:12px}
+.btn{font-size:14px;min-height:48px}.btn.small{font-size:12px;min-height:44px}.btn:disabled{opacity:.32}
+nav{padding:8px 8px max(12px,env(safe-area-inset-bottom));background:rgba(14,19,16,.97)}nav button{font-size:11px;min-height:54px;padding:6px 3px;gap:5px}
+nav button.active{border-bottom:2px solid var(--lime)}
+#recent,#historyList{background:none;border:0;padding:0;margin:0;border-radius:0}
+.history-controls{display:grid;gap:10px;margin-bottom:16px}
+.search-wrap{position:relative}.search-wrap input{padding-left:42px;background:#181f1b;border-color:#38443c}.search-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--dim);pointer-events:none}
+.filter-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.filter-row label{display:block;font-size:11px;color:var(--dim2);margin-bottom:5px;font-weight:650}
+.filter-row select{font-size:14px;padding:11px 8px;min-height:44px}
+.hist-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.hist-toolbar .btn{min-height:40px}.history-count{font-size:13px;color:var(--dim2);font-variant-numeric:tabular-nums}
+.hist-month{margin:22px 0 9px;color:var(--dim2);font-size:14px;font-weight:750;display:flex;align-items:center;gap:9px}.hist-month:after{content:'';height:1px;background:var(--line);flex:1}
+.session-card{width:100%;border:1px solid var(--line);background:#171e19;border-radius:17px;color:var(--txt);display:flex;text-align:left;align-items:center;gap:12px;min-height:84px;padding:13px 12px;margin:8px 0;transition:background .12s}
+.session-card:active{background:#253224}.session-date{width:48px;flex:none;background:#232d25;text-align:center;border-radius:12px;padding:7px 3px;line-height:1.15;border:1px solid #37473b}
+.session-date strong{font-size:21px;color:var(--lime);display:block;font-variant-numeric:tabular-nums}.session-date span{font-size:10px;color:var(--dim2);font-weight:700;text-transform:uppercase}
+.session-body{min-width:0;flex:1}.session-body strong{font-size:16px;display:block;line-height:1.25;margin-bottom:4px}.session-body small{color:var(--dim);font-size:12px;display:block;line-height:1.4}.session-preview{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.session-chevron{font-size:22px;color:var(--lime);padding:0 2px}
+.calendar{border:1px solid var(--line);background:#171e19;border-radius:18px;padding:12px}.calendar-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.calendar-top strong{font-size:15px}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}.calendar-grid .weekday{color:var(--dim);font-size:11px;padding:5px 0}
+.calendar-day{border:1px solid transparent;border-radius:9px;background:none;color:var(--dim);min-width:0;min-height:39px;padding:4px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;position:relative}.calendar-day.has-session{color:var(--txt);background:var(--lime-soft);border-color:#485a3b}.calendar-day.selected{background:var(--lime);color:var(--bg);font-weight:800;border-color:var(--lime)}.calendar-day .dot{height:4px;width:4px;border-radius:50%;background:var(--lime);margin-top:3px}.calendar-day.selected .dot{background:var(--bg)}
+.calendar-day:disabled{opacity:.65;cursor:default}
+#historyDateChip{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--lime)}
+#historyDateChip button{min-height:36px}
+.session-form{padding:14px;margin:12px 0}.session-form .field{margin:0}.session-form .session-fields{display:grid;grid-template-columns:1fr 145px;gap:9px}.session-fields label{font-size:11px;letter-spacing:0;text-transform:none}.session-fields input{padding:10px 9px}
+.session-form details{margin-top:13px;border-top:1px solid var(--line);padding-top:10px}.session-form details summary{cursor:pointer;color:var(--dim2);font-size:13px;font-weight:650;min-height:32px;display:block}.session-form details summary:before{content:'＋ ';color:var(--lime)}
+.session-form details[open] summary:before{content:'− '}.session-form details textarea{margin-top:7px}
+.train-toolbar{position:sticky;top:0;z-index:15;background:#101612f5;padding:9px 0 11px;border-bottom:1px solid #344238;display:flex;align-items:center;gap:12px;backdrop-filter:blur(12px)}.train-progress{flex:1;min-width:0}.train-progress .session-progress{margin:0}.train-progress .bar{margin:5px 0 0}.train-toolbar>.btn{min-height:43px}
+.rest-card{padding:12px 14px}.rest-card .timer-box{padding:0;border:0;background:none}.timer-icon{width:38px;height:38px}.timer-readout strong{font-size:25px}
+.timer-presets .btn{font-size:11px;min-height:40px;padding:4px 2px}
+.exercise-toolbar{display:flex;gap:7px;align-items:center}.exercise-toolbar .btn{background:var(--lime-soft);border-color:#405237;color:var(--lime)}
+.workout{border-radius:18px;background:#171e19;padding:14px 12px}.workout-header{margin-bottom:10px}.workout-header h3{font-size:16px}.workout-header .btn{min-height:44px;min-width:44px;font-size:12px}.workout-index{font-size:12px;width:32px;height:32px;border-radius:10px}.workout-header .muted{font-size:12px}
+.last-performance{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;width:100%;text-align:left;font-size:12px;border-radius:10px;cursor:pointer;color:#d2e2c2;background:#202c20;min-height:48px}.last-performance small{display:block;font-size:11px;color:var(--lime);font-weight:700;margin-bottom:3px}.last-performance span{min-width:0;overflow-wrap:anywhere}
+.setgrid{gap:5px;grid-template-columns:24px minmax(0,1fr) minmax(0,1fr) 44px 34px}.setgrid.head{font-size:10px;letter-spacing:.4px}.setgrid input[type=number]{min-height:46px;font-size:16px}.setgrid .btn{width:34px;height:44px;min-height:44px;font-size:20px}.setgrid .done{width:26px;height:26px}
+.workout-footer{gap:6px}.workout-footer .btn{font-size:12px;padding-inline:5px}
+.add-exercise{min-height:54px}
+.studio-modal .eyebrow{display:none}
+#v3Sheet{z-index:90;padding:12px 8px 0}.v3-panel{background:#17201b;max-height:90vh;max-height:90dvh;width:min(100%,560px);padding:16px 15px max(18px,env(safe-area-inset-bottom));border:1px solid #455549;border-bottom:none;border-radius:25px 25px 0 0;overflow:auto;overscroll-behavior:contain;box-shadow:0 -24px 90px #0009}
+.v3-panel .sheet-toolbar{margin:0 0 12px;gap:8px}.v3-panel .sheet-toolbar h2{font-size:24px;letter-spacing:-.8px;line-height:1.1}.v3-panel h2{margin:0}
+.v3-panel .sheet-handle{margin-bottom:12px}.v3-panel .section-heading{margin-top:15px}
+.sheet-info{color:var(--dim2);font-size:13px;margin:5px 0 13px}
+.order-list{display:grid;gap:7px;margin:13px 0}.order-item{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#1d2820;border-radius:13px;padding:6px 7px;min-height:59px;position:relative;user-select:none}
+.order-item.dragging{border-color:var(--lime);background:#30422b;opacity:.82}
+.drag-handle{min-width:31px;min-height:46px;display:grid;place-items:center;border:0;border-radius:8px;color:var(--dim2);background:transparent;font-size:22px;cursor:grab;touch-action:none}.drag-handle:active{cursor:grabbing}
+.order-name{flex:1;min-width:0}.order-name strong{font-size:14px;line-height:1.2;display:block;overflow-wrap:anywhere}.order-name small{display:block;color:var(--dim);font-size:11px;margin-top:3px}
+.order-buttons{display:flex;gap:4px;flex:none}.order-buttons .btn{width:39px;min-width:39px;height:44px;padding:0;font-size:19px;border-radius:9px}
+.order-position{font-size:11px;color:var(--lime);min-width:17px;font-variant-numeric:tabular-nums}
+.sheet-footer-sticky{position:sticky;bottom:-18px;background:#17201b;padding-top:10px;padding-bottom:5px;border-top:1px solid var(--line);display:flex;gap:8px;z-index:4}.sheet-footer-sticky>.btn{flex:1;min-width:0}
+.order-name-input{margin-bottom:9px}.add-program-row{display:flex;gap:7px;align-items:center}.add-program-row .btn{flex:none}
+.detail-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.detail-metrics>div{background:#202a23;border:1px solid #344238;border-radius:13px;padding:10px 7px;text-align:center}.detail-metrics strong{display:block;font-size:18px;color:var(--lime);overflow-wrap:anywhere}.detail-metrics small{font-size:11px;color:var(--dim2)}
+.detail-lift{border:1px solid var(--line);background:#1b251e;border-radius:14px;padding:12px;margin:8px 0}.detail-lift h3{font-size:15px;margin-bottom:7px}.detail-lift .row{align-items:baseline}
+.detail-set{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;border-bottom:1px solid var(--line);padding:8px 2px;align-items:center;font-size:13px}.detail-set:last-child{border:0}.detail-set.head{color:var(--dim);font-size:10px;text-transform:uppercase}.detail-set strong{font-variant-numeric:tabular-nums}.detail-set span:last-child{text-align:right}
+.detail-link{color:var(--lime);font-weight:700;font-size:12px;min-height:37px;padding:4px;border:0;background:transparent}
+.detail-note{white-space:pre-wrap;overflow-wrap:anywhere;padding:11px;background:#1c281e;border-radius:11px;color:var(--dim2);font-size:13px}
+.history-day-title{font-size:12px;color:var(--dim2);margin-bottom:3px}
+.program-card-index{display:none}.program-card h3{margin:0 0 3px}
+#toast{white-space:normal;text-align:center;bottom:85px;z-index:250}
+@media(max-width:370px){main{padding-left:10px;padding-right:10px}.hero h1{font-size:30px}.hero .btn{font-size:12px}.session-form .session-fields{grid-template-columns:1fr 130px}.session-body strong{font-size:15px}.order-item{gap:5px}.order-buttons .btn{width:35px;min-width:35px}.drag-handle{min-width:25px}}
+@media(min-width:760px){main{padding-left:24px;padding-right:24px}.hero h1{font-size:40px}.hero{padding:26px}.hero-actions{max-width:450px}.template-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.home-lower{grid-template-columns:1fr 1fr;gap:16px}.history-controls{grid-template-columns:1.1fr 1fr}.hist-toolbar,#historyCalendar,#historyDateChip{grid-column:1/-1}.v3-panel{padding:22px}.session-card{padding:15px 18px}.calendar{max-width:520px}.calendar-day{min-height:44px}}
+
 </style></head><body><header class="site-header">
-  <div class="logo-group"><div class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11M4 5l2-2 3 3-3 3-3-3 1-1m14 14 2-2-3-3-3 3 3 3 1-1M5 4 4 5m15 15 1-1"/></svg></div><div><div class="brand">IRON<b>LOG</b><span>STUDIO</span></div><div class="brand-caption">THE WORK IS THE REWARD</div></div></div>
+  <div class="logo-group"><div class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11M4 5l2-2 3 3-3 3-3-3 1-1m14 14 2-2-3-3-3 3 3 3 1-1M5 4 4 5m15 15 1-1"/></svg></div><div><div class="brand">IRON<b>LOG</b><span>STUDIO 3</span></div><div class="brand-caption">THE WORK IS THE REWARD</div></div></div>
   <div class="header-right"><span class="top-status"><span class="status-dot"></span> PRIVATE / OFFLINE</span><button aria-label="Open settings" class="round-btn" onclick="go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.9 1.9 0 0 0 .4 2.1l-1.7 1.7a1.9 1.9 0 0 0-2.1-.4c-.5.3-.8.8-.8 1.4v1h-2.4v-1c0-.6-.4-1.1-.9-1.3a1.9 1.9 0 0 0-2.1.3l-1.7-1.7a1.9 1.9 0 0 0 .4-2.1c-.3-.5-.8-.8-1.4-.8H6v-2.4h1c.6 0 1.1-.4 1.3-.9a1.9 1.9 0 0 0-.3-2.1l1.7-1.7a1.9 1.9 0 0 0 2.1.4c.5-.3.8-.8.8-1.4V5h2.4v1c0 .6.4 1.1.9 1.3a1.9 1.9 0 0 0 2.1-.3l1.7 1.7a1.9 1.9 0 0 0-.4 2.1c.3.5.8.8 1.4.8H22V14h-1c-.6 0-1.1.4-1.3.9Z" transform="translate(-1 -1) scale(.95)"/></svg></button></div>
 </header>
 <main>
 <section id="home" class="page">
-  <div class="hero"><div class="hero-micro">EST. EVERY DAY</div><div class="hero-kicker">YOUR TRAINING SPACE</div><h1>Built, <em>not</em><br>born.</h1><p>One more rep. One more set. Make every session count.</p><div class="hero-actions"><button class="btn primary" onclick="go('train')">Open workout <span class="hero-arrow">↗</span></button></div><div class="hero-ring"></div></div>
-  <div class="section-heading"><h2>The numbers</h2><small>All-time overview</small></div>
-  <div class="grid">
-    <div class="metric"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 4 2 2m8 12 2 2M4 6l2-2 4 4-2 2zm12 12 2-2 4 4-2 2zM8.5 8.5l7 7"/></svg></div><strong id="mSessions">0</strong><small>Sessions</small></div>
-    <div class="metric"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 3v3m10-3v3M4 9h16M4 5h16v15H4zM8 13h3v3H8z"/></svg></div><strong id="mWeek">0</strong><small>This week</small></div>
-    <div class="metric"><div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19h16M5 16l5-5 4 3 6-8"/><path d="M16 6h4v4"/></svg></div><strong id="mVolume">0</strong><small>Volume <span id="homeUnit">kg</span></small></div>
-  </div>
-  <div class="dashboard-columns">
-    <div><div class="section-heading"><h2>Choose your session</h2><button onclick="go('programs')">All programs ↗</button></div><div id="templateButtons" class="template-grid"></div></div>
-    <div><div class="section-heading"><h2>Your momentum</h2><small>Last 7 days</small></div><div class="card"><div class="consistency"><div class="consistency-copy"><strong id="consistencyCount">0<span style="font-size:16px;color:var(--dim)">/7</span></strong><small>Days trained</small></div><div id="weekBars" class="week-bars"></div></div><div class="muted" style="margin-top:12px">Consistency beats intensity. Keep showing up.</div></div><div class="section-heading"><h2>Best lifts</h2><button onclick="go('progress')">View all ↗</button></div><div class="card" id="homePR"></div></div>
-  </div>
-  <div class="section-heading"><h2>Recent sessions</h2><button onclick="go('history')">History ↗</button></div><div class="card" id="recent"></div>
+<div class="hero"><div class="hero-kicker">Training dashboard</div><h1 id="homeTitle">Ready to train?</h1><p id="homeSubtitle">Start a session or pick a saved program.</p><div class="hero-actions"><button class="btn primary" id="homeTrain" onclick="go('train')">Start workout →</button><button class="btn" onclick="openHistory()">Workout history</button></div></div>
+<div class="section-heading"><h2>Quick start</h2><button onclick="go('programs')">All programs ›</button></div><div id="templateButtons" class="template-grid"></div>
+<div class="section-heading"><h2>Recent workouts</h2><button onclick="openHistory()">View all ›</button></div><div id="recent"></div>
+<div class="section-heading"><h2>Training overview</h2></div><div class="grid"><div class="metric"><strong id="mSessions">0</strong><small>Sessions</small></div><div class="metric"><strong id="mWeek">0</strong><small>Last 7 days</small></div><div class="metric"><strong id="mVolume">0</strong><small>Volume <span id="homeUnit">kg</span></small></div></div>
+<div class="home-lower"><div><div class="section-heading"><h2>Last 7 days</h2></div><div class="card"><div class="consistency"><div class="consistency-copy"><strong id="consistencyCount">0</strong><small>Days trained</small></div><div id="weekBars" class="week-bars"></div></div></div></div><div><div class="section-heading"><h2>Best lifts</h2><button onclick="go('progress')">View all ›</button></div><div class="card" id="homePR"></div></div></div>
 </section>
 <section id="train" class="page hide">
-  <div class="page-head"><div class="session-head"><span class="eyebrow">YOUR WORKOUT / LIVE</span><span class="pill" id="draftState">Autosaved</span></div><h1>Show up. Lift.</h1><p>Stay focused. The small wins add up.</p></div>
-  <div class="card"><div class="field"><label for="wName">Session title</label><input id="wName" placeholder="e.g. Upper Body A" oninput="updateDraft('name',this.value)"></div><div class="field"><label for="wDate">Training date</label><input type="date" id="wDate" onchange="updateDraft('date',this.value)"></div><div class="field"><label for="wNotes">Notes & reflections</label><textarea rows="2" id="wNotes" placeholder="Energy, technique, how you felt…" oninput="updateDraft('notes',this.value)"></textarea></div><div class="session-progress"><span>Session progress</span><strong id="setsProgress">0 / 0 sets</strong></div><div class="bar"><div class="fill" id="setsProgressFill" style="width:0%"></div></div></div>
-  <div class="card"><div class="section-heading" style="margin:0 0 13px"><h2>Rest & recover</h2><span class="eyebrow">TIMER</span></div><div class="timer-box"><div class="timer-icon">◷</div><div class="timer-readout"><small>RECOVERY TIME</small><strong id="clock">01:30</strong></div><span class="pill neutral" id="timerStatus">READY</span></div><div class="timer-presets"><button class="btn small" onclick="timerStart(60)">1 min</button><button class="btn small" onclick="timerStart(90)">1:30</button><button class="btn small" onclick="timerStart(180)">3 min</button><button class="btn small" onclick="timerPause()" id="pauseBtn">Pause</button><button class="btn small" onclick="timerStop()">Reset</button></div></div>
-  <div class="section-heading"><h2>Your exercises</h2><span class="pill neutral" id="exerciseCount">0 EXERCISES</span></div><div id="exercises"></div>
-  <button class="btn full add-exercise" onclick="addExercise()">＋ Add another exercise</button><div class="finish-wrap"><button class="btn danger" onclick="clearDraft()">Discard</button><button class="btn primary" onclick="finish()">Finish session ↗</button></div>
+<div class="page-head"><div class="session-head"><h1>Workout</h1><span class="pill" id="draftState">Autosaved</span></div></div>
+<div class="card session-form"><div class="session-fields"><div class="field"><label for="wName">Session name</label><input id="wName" placeholder="Upper Body" oninput="updateDraft('name',this.value)"></div><div class="field"><label for="wDate">Date</label><input type="date" id="wDate" onchange="updateDraft('date',this.value)"></div></div><details><summary>Session notes</summary><textarea rows="2" id="wNotes" placeholder="Notes" oninput="updateDraft('notes',this.value)"></textarea></details></div>
+<div class="train-toolbar"><div class="train-progress"><div class="session-progress"><span>Set progress</span><strong id="setsProgress">0 / 0 sets</strong></div><div class="bar"><div class="fill" id="setsProgressFill" style="width:0%"></div></div></div><button id="finishTop" class="btn primary" onclick="finish()">Finish workout</button></div>
+<div class="card rest-card"><div class="timer-box"><div class="timer-icon">◷</div><div class="timer-readout"><small>REST TIMER</small><strong id="clock">01:30</strong></div><span class="pill neutral" id="timerStatus">READY</span></div><div class="timer-presets"><button class="btn small" onclick="timerStart(60)">1 min</button><button class="btn small" onclick="timerStart(90)">1:30</button><button class="btn small" onclick="timerStart(180)">3 min</button><button class="btn small" onclick="timerPause()" id="pauseBtn">Pause</button><button class="btn small" onclick="timerStop()">Reset</button></div></div>
+<div class="section-heading"><div><h2>Exercises</h2><small id="exerciseCount">0 exercises</small></div><div class="exercise-toolbar"><button class="btn small" id="reorderButton" onclick="reorderDraft()">⇅ Reorder</button><button class="btn small" onclick="addExercise()">＋ Add</button></div></div>
+<div id="exercises"></div><button class="btn full add-exercise" onclick="addExercise()">＋ Add exercise</button><div class="finish-wrap"><button class="btn danger" onclick="clearDraft()">Discard</button><button class="btn primary" onclick="finish()">Finish workout →</button></div>
 </section>
-<section id="history" class="page hide"><div class="page-head"><span class="eyebrow">THE WORK DONE</span><h1>Every session.<br>Every step.</h1><p>All your work, in one place.</p></div><div class="field"><label for="historySearch">Search your training</label><input id="historySearch" type="search" placeholder="Search workout or exercise..." oninput="renderHistory()"></div><div class="card" id="historyList"></div></section>
-<section id="progress" class="page hide"><div class="page-head"><span class="eyebrow">PROOF OF PROGRESS</span><h1>Your strength,<br>visualized.</h1><p>Track your performance and celebrate the work.</p></div><div class="card"><div class="section-heading" style="margin:0 0 9px"><h2>Exercise analysis</h2><span class="pill neutral">STRENGTH</span></div><div class="field"><label for="progressExercise">Choose an exercise</label><select id="progressExercise" onchange="renderProgress()"></select></div><div id="progressContent"></div></div><div class="section-heading"><h2>Training volume</h2><small>Recent sessions</small></div><div class="card" id="volumeChart"></div><div class="section-heading"><h2>Personal records</h2><small>Estimated strength</small></div><div class="card" id="prList"></div></section>
-<section id="programs" class="page hide"><div class="page-head"><span class="eyebrow">YOUR BLUEPRINT</span><h1>A plan for<br>every goal.</h1><p>Customizable templates. Start in one tap.</p></div><div id="programList"></div><button class="btn full primary" style="margin-top:12px" onclick="addTemplate()">＋ Create new program</button></section>
-<section id="settings" class="page hide"><div class="page-head"><span class="eyebrow">MAKE IT YOURS</span><h1>Your studio.</h1><p>Appearance, preferences, and data.</p></div><div class="card"><h2>Look & feel</h2><div class="field"><label for="theme">Accent color</label><select id="theme" onchange="changeTheme()"><option value="acid">Electric lime</option><option value="ice">Arctic blue</option><option value="rose">Soft rose</option></select></div><div class="field"><label for="unit">Weight unit</label><select id="unit" onchange="changeUnit()"><option value="kg">Kilograms (kg)</option><option value="lb">Pounds (lb)</option></select><p class="muted">Changing this label does not convert previously logged numbers. Keep units consistent when reviewing records.</p></div></div><div class="card"><h2>Keep your progress safe</h2><p class="muted">Your sessions are stored locally in this browser or file viewer. Documents by Readdle might not preserve this storage when opening local HTML files. Keep an external backup.</p><div class="actions data-actions" style="margin:18px 0"><button class="btn primary" onclick="exportJSON()">↓ Backup JSON</button><button class="btn" onclick="exportCSV()">↓ Export CSV</button></div><div class="field"><label for="importFile">Restore from backup (JSON)</label><input type="file" id="importFile" accept=".json,application/json,text/plain" onchange="importJSON(event)"></div><div class="info-banner">Want to bring in your original IRONLOG or Workout Log PR data? Use its export and import the backup here. Local browser migration is also supported when both versions share storage.</div><button class="btn full ghost" style="margin-top:12px" onclick="migrateLocal()">↺ Detect older app data</button>
-<details class="portable-backup"><summary>Alternative: Copy / paste a text backup</summary><p class="muted">Use this when Documents doesn't allow JSON downloads. Copy the entire text to Notes or another safe location.</p><button class="btn full" onclick="showTextBackup()">Generate text backup</button><textarea id="textBackup" rows="5" readonly aria-label="Text backup" placeholder="Your backup text will appear here" style="margin-top:10px;font-size:12px"></textarea><button class="btn small" style="margin-top:7px" onclick="copyTextBackup()">Copy backup text</button><div class="field"><label for="pasteBackup">Restore from pasted text</label><textarea id="pasteBackup" rows="4" placeholder="Paste saved JSON here" style="font-size:12px"></textarea></div><button class="btn full ghost" onclick="restoreTextBackup()">Restore pasted backup</button></details></div><div class="card"><h2>Reset studio</h2><p class="muted">Permanently removes workouts, training templates, and draft from this app. Export your backup first.</p><button class="btn danger full" onclick="erase()">Delete all studio data</button></div><div class="muted" style="text-align:center;padding:18px">IRONLOG STUDIO · v2.1<br>Made for the discipline. No cloud account required.</div></section>
+<section id="history" class="page hide"><div class="page-head"><h1>Workout history</h1><p>Find and review every session.</p></div><div class="history-controls">
+<div class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input id="historySearch" type="search" aria-label="Search workouts" placeholder="Search workouts, exercises or dates" oninput="historyChanged()"></div>
+<div class="filter-row"><div><label for="historyProgram">Workout</label><select id="historyProgram" onchange="historyChanged()"><option value="">All workouts</option></select></div><div><label for="historyMonth">Month</label><select id="historyMonth" onchange="changeHistoryMonth()"><option value="">All months</option></select></div></div>
+<div class="hist-toolbar"><span class="history-count" id="historyCount" role="status"></span><div class="actions"><button class="btn small" id="calendarToggle" aria-expanded="false" onclick="toggleCalendar()">▦ Calendar</button><button class="btn small ghost" onclick="resetHistory()">Clear filters</button></div></div>
+<div id="historyCalendar" class="calendar hide"></div><div id="historyDateChip" class="hide"></div></div><div id="historyList"></div></section>
+<section id="progress" class="page hide"><div class="page-head"><h1>Progress</h1><p>Review your strength, volume and personal records.</p></div><div class="card"><div class="section-heading" style="margin:0 0 9px"><h2>Exercise analysis</h2><span class="pill neutral">STRENGTH</span></div><div class="field"><label for="progressExercise">Choose an exercise</label><select id="progressExercise" onchange="renderProgress()"></select></div><div id="progressContent"></div></div><div class="section-heading"><h2>Training volume</h2><small>Recent sessions</small></div><div class="card" id="volumeChart"></div><div class="section-heading"><h2>Personal records</h2><small>Estimated strength</small></div><div class="card" id="prList"></div></section>
+<section id="programs" class="page hide"><div class="page-head"><h1>Programs</h1><p>Build and arrange your workout templates.</p></div><div id="programList"></div><button class="btn full primary" style="margin-top:12px" onclick="addTemplate()">＋ Create new program</button></section>
+<section id="settings" class="page hide"><div class="page-head"><h1>Settings</h1><p>Appearance, preferences and backups.</p></div><div class="card"><h2>Look & feel</h2><div class="field"><label for="theme">Accent color</label><select id="theme" onchange="changeTheme()"><option value="acid">Electric lime</option><option value="ice">Arctic blue</option><option value="rose">Soft rose</option></select></div><div class="field"><label for="unit">Weight unit</label><select id="unit" onchange="changeUnit()"><option value="kg">Kilograms (kg)</option><option value="lb">Pounds (lb)</option></select><p class="muted">Changing this label does not convert previously logged numbers. Keep units consistent when reviewing records.</p></div></div><div class="card"><h2>Keep your progress safe</h2><p class="muted">Your sessions are stored locally in this browser or file viewer. Documents by Readdle might not preserve this storage when opening local HTML files. Keep an external backup.</p><div class="actions data-actions" style="margin:18px 0"><button class="btn primary" onclick="exportJSON()">↓ Backup JSON</button><button class="btn" onclick="exportCSV()">↓ Export CSV</button></div><div class="field"><label for="importFile">Restore from backup (JSON)</label><input type="file" id="importFile" accept=".json,application/json,text/plain" onchange="importJSON(event)"></div><div class="info-banner">Want to bring in your original IRONLOG or Workout Log PR data? Use its export and import the backup here. Local browser migration is also supported when both versions share storage.</div><button class="btn full ghost" style="margin-top:12px" onclick="migrateLocal()">↺ Detect older app data</button>
+<details class="portable-backup"><summary>Alternative: Copy / paste a text backup</summary><p class="muted">Use this when Documents doesn't allow JSON downloads. Copy the entire text to Notes or another safe location.</p><button class="btn full" onclick="showTextBackup()">Generate text backup</button><textarea id="textBackup" rows="5" readonly aria-label="Text backup" placeholder="Your backup text will appear here" style="margin-top:10px;font-size:12px"></textarea><button class="btn small" style="margin-top:7px" onclick="copyTextBackup()">Copy backup text</button><div class="field"><label for="pasteBackup">Restore from pasted text</label><textarea id="pasteBackup" rows="4" placeholder="Paste saved JSON here" style="font-size:12px"></textarea></div><button class="btn full ghost" onclick="restoreTextBackup()">Restore pasted backup</button></details></div><div class="card"><h2>Reset studio</h2><p class="muted">Permanently removes workouts, training templates, and draft from this app. Export your backup first.</p><button class="btn danger full" onclick="erase()">Delete all studio data</button></div><div class="muted" style="text-align:center;padding:18px">IRONLOG STUDIO · v3.0<br>Made for the discipline. No cloud account required.</div></section>
 </main>
 <nav aria-label="Main navigation">
 <button id="nav-home" class="active" onclick="go('home')" aria-label="Dashboard"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Home</button>
@@ -67,8 +150,8 @@
 <button id="nav-progress" onclick="go('progress')" aria-label="Progress"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 16l5-5 4 3 6-9m-4 0h4v4"/></svg></span>Progress</button>
 <button id="nav-programs" onclick="go('programs')" aria-label="Programs"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>Programs</button>
 </nav>
-<div id="exerciseSheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" onclick="if(event.target===this)closeExerciseSheet()"><div class="sheet"><div class="sheet-handle"></div><div class="sheet-toolbar"><span class="eyebrow">BUILD YOUR SESSION</span><button class="round-btn" aria-label="Close exercise picker" onclick="closeExerciseSheet()">✕</button></div><h2 id="sheetTitle">Add an exercise</h2><p class="muted" style="margin:0 0 14px">Choose a movement, or add your own.</p><input type="search" id="exerciseSearch" placeholder="Search movements..." oninput="filterExerciseOptions()" aria-label="Search exercises"><div id="exerciseOptions" class="sheet-result"></div><div class="field"><label for="customExerciseName">Custom exercise</label><input id="customExerciseName" placeholder="Name your exercise" onkeydown="if(event.key==='Enter')addCustomExercise()"></div><button class="btn primary full" onclick="addCustomExercise()">＋ Add custom exercise</button></div></div>
-<div id="toast" role="status" aria-live="polite"></div>
+<div id="exerciseSheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" onclick="if(event.target===this)closeExerciseSheet()"><div class="sheet"><div class="sheet-handle"></div><div class="sheet-toolbar"><button class="round-btn" aria-label="Close exercise picker" onclick="closeExerciseSheet()">✕</button></div><h2 id="sheetTitle">Add an exercise</h2><p class="muted" style="margin:0 0 14px">Choose an exercise or add your own.</p><input type="search" id="exerciseSearch" placeholder="Search movements..." oninput="filterExerciseOptions()" aria-label="Search exercises"><div id="exerciseOptions" class="sheet-result"></div><div class="field"><label for="customExerciseName">Custom exercise</label><input id="customExerciseName" placeholder="Name your exercise" onkeydown="if(event.key==='Enter')addCustomExercise()"></div><button class="btn primary full" onclick="addCustomExercise()">＋ Add custom exercise</button></div></div>
+<div id="v3Sheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="v3Title" onclick="if(event.target===this)closeV3Sheet()"><div class="v3-panel" id="v3Panel"><div class="sheet-handle"></div><div class="sheet-toolbar"><button id="v3Back" class="round-btn hide" aria-label="Back" onclick="backV3Sheet()">‹</button><h2 id="v3Title"></h2><button id="v3Close" class="round-btn" aria-label="Close details" onclick="closeV3Sheet()">×</button></div><div id="v3Content"></div></div></div><div id="toast" role="status" aria-live="polite"></div>
 <div id="studioModal" class="studio-modal" role="dialog" aria-modal="true" aria-labelledby="studioModalTitle" aria-hidden="true"><div class="studio-modal-panel"><span class="eyebrow">IRONLOG / CONFIRMATION</span><h2 id="studioModalTitle"></h2><p id="studioModalMessage"></p><div id="studioModalFields"></div><div class="studio-modal-actions"><button type="button" class="btn" id="studioModalCancel">Cancel</button><button type="button" class="btn primary" id="studioModalConfirm">Continue</button></div></div></div>
 <script>
 const KEY='ironlog-fusion-v1';const $=id=>document.getElementById(id);const today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const uid=()=>String(Date.now())+'-'+Math.random().toString(36).slice(2,8);const clone=x=>JSON.parse(JSON.stringify(x));
@@ -253,6 +336,243 @@ erase=function(){showDialog({title:'Erase all local data?',message:'This deletes
 importJSON=function(ev){let f=ev.target.files?.[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const incoming=acceptImport(JSON.parse(reader.result));showDialog({title:'Restore a backup?',message:'This will replace the current workouts and programs. Save a backup first if needed.',confirm:'Restore backup'},()=>{data=incoming;save();go('home');toast('Backup restored');});}catch(e){toast('Could not import this backup');}ev.target.value='';};reader.readAsText(f);};
 restoreTextBackup=function(){try{const raw=$('pasteBackup').value.trim();if(!raw)return toast('Paste your backup first');const incoming=acceptImport(JSON.parse(raw));showDialog({title:'Restore pasted backup?',message:'This will replace your current data.',confirm:'Restore backup'},()=>{data=incoming;save();go('home');toast('Backup restored');});}catch(e){toast('Invalid backup text');}};
 })();
+
+/* IRONLOG Studio 3: compatible with the Studio 2.1 storage and backups. */
+const v3Sort=()=>data.sessions.map((s,i)=>({s,i})).sort((a,b)=>String(b.s.date||'').localeCompare(String(a.s.date||''))||b.i-a.i).map(x=>x.s);
+const v3Session=id=>data.sessions.find(s=>String(s.id)===String(id));
+const norm=v=>String(v??'').trim().toLowerCase();
+const monthText=key=>new Date(key+'-01T12:00:00').toLocaleDateString(undefined,{month:'long',year:'numeric'});
+const nsets=s=>s.exercises.reduce((n,e)=>n+e.sets.length,0);
+const setText=s=>String(s.weight??'')===''?'BW × '+(s.reps??'—'):(s.weight??'—')+' × '+(s.reps??'—');
+const dateParts=d=>{const dt=new Date(String(d)+'T12:00:00');return isFinite(dt.getTime())?[dt.getDate(),dt.toLocaleDateString(undefined,{month:'short'})]:['—','—'];};
+const queryArg=s=>"'"+safeArg(s)+"'";
+function v3Last(name,unit){for(const session of v3Sort()){if(unit&&(session.unit||'kg')!==unit)continue;const exercise=session.exercises.find(e=>norm(e.name)===norm(name));if(exercise)return {session,exercise};}return null;}
+lastExercise=function(name){return v3Last(name,data.unit)?.exercise||null;};
+prefillLast=function(i){
+ const e=data.draft.exercises[i],prev=v3Last(e.name,data.unit);if(!prev)return toast('No prior sets in '+data.unit);
+ const copy=()=>{e.sets=prev.exercise.sets.map(s=>({weight:s.weight,reps:s.reps,done:false}));save();renderExercises();toast('Previous sets copied — adjust as needed');};
+ if(e.sets.some(s=>s.done||s.reps!==''&&s.reps!=null||s.weight!==''&&s.weight!=null))askStudio({title:'Replace these sets?',message:'Copying last time replaces the current sets for '+e.name+'.',confirm:'Copy sets'},copy);else copy();
+};
+/* History: compact cards and filters. */
+let historyDate='',historyCalendarOpen=false,calendarMonth=today().slice(0,7),histLimit=40;
+function sessionCard(s,preview=true){
+ const [day,mon]=dateParts(s.date),encoded=queryArg(s.id);
+ return `<button type="button" class="session-card" onclick="openWorkoutDetail(decodeURIComponent(${encoded}))" aria-label="View ${esc(s.name||'Workout')} on ${esc(fmtDate(s.date))}"><span class="session-date"><strong>${esc(day)}</strong><span>${esc(mon)}</span></span><span class="session-body"><strong>${esc(s.name||'Workout')}</strong><small>${s.exercises.length} exercises · ${nsets(s)} sets · ${fmt(vol(s))} ${esc(s.unit||'kg')}</small>${preview?`<small class="session-preview">${esc(s.exercises.map(e=>e.name).join(' · '))}</small>`:''}</span><span class="session-chevron" aria-hidden="true">›</span></button>`;
+}
+summary=sessionCard;
+function historyChanged(){histLimit=40;renderHistory();}
+function resetHistory(){
+ $('historySearch').value='';$('historyProgram').value='';$('historyMonth').value='';historyDate='';histLimit=40;renderHistory();
+}
+function setHistoryDate(date){historyDate=date;$('historyMonth').value='';histLimit=40;renderHistory();}
+function clearHistoryDate(){historyDate='';histLimit=40;renderHistory();}
+function changeHistoryMonth(){historyDate='';if($('historyMonth').value)calendarMonth=$('historyMonth').value;historyChanged();}
+function toggleCalendar(){historyCalendarOpen=!historyCalendarOpen;if(historyCalendarOpen&&!$('historyMonth').value&&!historyDate){calendarMonth=v3Sort()[0]?.date?.slice(0,7)||today().slice(0,7);}renderHistory();}
+function shiftMonth(offset){const d=new Date(calendarMonth+'-01T12:00:00');d.setMonth(d.getMonth()+offset);calendarMonth=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');renderCalendar();}
+function renderCalendar(){
+ $('historyCalendar').classList.toggle('hide',!historyCalendarOpen);
+ $('calendarToggle').textContent=historyCalendarOpen?'▦ Hide calendar':'▦ Calendar';
+ $('calendarToggle').setAttribute('aria-expanded',String(historyCalendarOpen));
+ if(!historyCalendarOpen)return;
+ const d=new Date(calendarMonth+'-01T12:00:00'),year=d.getFullYear(),month=d.getMonth();
+ const off=(d.getDay()+6)%7,days=new Date(year,month+1,0).getDate(),used=new Set(data.sessions.map(s=>s.date));
+ let cells=['M','T','W','T','F','S','S'].map(day=>'<span class="weekday">'+day+'</span>').join('')+'<span></span>'.repeat(off);
+ for(let i=1;i<=days;i++){const date=calendarMonth+'-'+String(i).padStart(2,'0'),has=used.has(date);cells+=`<button class="calendar-day ${has?'has-session':''} ${date===historyDate?'selected':''}" ${has?'':'disabled'} aria-label="${esc(fmtDate(date))}${has?', workouts logged':', no workouts'}" onclick="setHistoryDate('${date}')">${i}${has?'<span class="dot"></span>':''}</button>`;}
+ $('historyCalendar').innerHTML=`<div class="calendar-top"><button class="round-btn" onclick="shiftMonth(-1)" aria-label="Previous month">‹</button><strong>${esc(monthText(calendarMonth))}</strong><button class="round-btn" onclick="shiftMonth(1)" aria-label="Next month">›</button></div><div class="calendar-grid">${cells}</div><p class="muted" style="margin:8px 0 0">Highlighted days contain workouts. Tap one to view them.</p>`;
+}
+function fillFilter(sel,values,placeholder,label=v=>v){
+ let val=sel.value;sel.innerHTML=`<option value="">${esc(placeholder)}</option>`+values.map(v=>`<option value="${esc(v)}">${esc(label(v))}</option>`).join('');if(values.includes(val))sel.value=val;
+}
+renderHistory=function(){
+ const all=v3Sort(),nameSel=$('historyProgram'),monthSel=$('historyMonth');
+ const programs=[...new Set(all.map(s=>s.name||'Workout'))].sort((a,b)=>a.localeCompare(b));
+ const months=[...new Set(all.map(s=>String(s.date||'').slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x)))];
+ fillFilter(nameSel,programs,'All workouts');fillFilter(monthSel,months,'All months',monthText);
+ const q=norm($('historySearch').value),terms=q.split(/\s+/).filter(Boolean);
+ const arr=all.filter(s=>{
+   const text=norm([s.name||'Workout',s.date,fmtDate(s.date),s.notes,...s.exercises.map(e=>e.name)].join(' '));
+   return (!nameSel.value||(s.name||'Workout')===nameSel.value)&&(!monthSel.value||String(s.date).startsWith(monthSel.value))&&(!historyDate||s.date===historyDate)&&terms.every(t=>text.includes(t));
+ });
+ $('historyCount').textContent=arr.length+' workout'+(arr.length===1?'':'s')+(arr.length!==all.length?' of '+all.length:'');
+ $('historyDateChip').classList.toggle('hide',!historyDate);
+ if(historyDate)$('historyDateChip').innerHTML=`<strong>${esc(fmtDate(historyDate))}</strong><button class="btn small" onclick="clearHistoryDate()">Clear day ×</button>`;
+ renderCalendar();
+ let html='',month='';
+ for(const s of arr.slice(0,histLimit)){const m=String(s.date||'').slice(0,7);if(month!==m){month=m;html+=`<h2 class="hist-month">${esc(/^\d{4}-\d{2}$/.test(m)?monthText(m):'Undated')}</h2>`;}html+=sessionCard(s);}
+ if(arr.length>histLimit)html+=`<button class="btn full" onclick="histLimit+=40;renderHistory()">Show more workouts (${arr.length-histLimit} remaining)</button>`;
+ $('historyList').innerHTML=html||`<div class="card empty"><strong>${all.length?'No matching workouts':'No saved workouts yet'}</strong><p>${all.length?'Try clearing the filters.':'Start a session or import your backup in Settings.'}</p><button class="btn small" onclick="${all.length?'resetHistory()':"go('train')"}">${all.length?'Clear filters':'Start workout'}</button></div>`;
+};
+function openHistory(){resetHistory();go('history');}
+function programHistory(name){resetHistory();if(data.sessions.some(s=>(s.name||'Workout')===name))$('historyProgram').value=name;else $('historySearch').value=name;go('history');}
+/* Accessible bottom sheet shared by session details and editors. */
+let lastFocused=null,sheetBackAction=null;
+function showV3Sheet(title,content,back=null){
+ if(!$('v3Sheet').classList.contains('open'))lastFocused=document.activeElement;
+ $('v3Title').textContent=title;$('v3Content').innerHTML=content;sheetBackAction=back;
+ $('v3Back').classList.toggle('hide',!back);
+ $('v3Sheet').classList.add('open');$('v3Sheet').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('v3Panel').scrollTop=0;$('v3Close').focus({preventScroll:true});
+}
+function closeV3Sheet(){
+ $('v3Sheet').classList.remove('open');$('v3Sheet').setAttribute('aria-hidden','true');document.body.style.overflow='';sheetBackAction=null;orderState=null;
+ if(lastFocused&&lastFocused.isConnected)lastFocused.focus({preventScroll:true});
+}
+function backV3Sheet(){if(sheetBackAction)sheetBackAction();else closeV3Sheet();}
+$('v3Sheet').addEventListener('keydown',e=>{
+ if(e.key==='Escape'){e.preventDefault();closeV3Sheet();return;}
+ if(e.key==='Tab'){const items=[...$('v3Panel').querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),a[href]')].filter(x=>x.getClientRects().length);if(!items.length)return;const first=items[0],last=items.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
+});
+function setTable(e,unit){
+ return `<div class="detail-set head"><span>Set</span><span>Weight (${esc(unit)})</span><span>Reps</span></div>`+e.sets.map((s,i)=>`<div class="detail-set"><span>${i+1}</span><strong>${esc(s.weight===''||s.weight==null?'BW / —':s.weight)}</strong><span>${esc(s.reps??'—')}</span></div>`).join('');
+}
+function openWorkoutDetail(id,fromExercise){
+ const s=v3Session(id);if(!s)return toast('Workout not found');
+ const arg=queryArg(id);
+ showV3Sheet(s.name||'Workout',`<div class="history-day-title">${esc(fmtDate(s.date))}</div><div class="detail-metrics"><div><strong>${s.exercises.length}</strong><small>Exercises</small></div><div><strong>${nsets(s)}</strong><small>Sets</small></div><div><strong>${fmt(vol(s))}</strong><small>Volume (${esc(s.unit||'kg')})</small></div></div>${s.notes?`<p class="detail-note">${esc(s.notes)}</p>`:''}
+ ${s.exercises.map((e,i)=>`<div class="detail-lift"><div class="row"><h3>${i+1}. ${esc(e.name)}</h3><button class="detail-link" onclick="openExerciseHistory(decodeURIComponent(${queryArg(e.name)}),decodeURIComponent(${arg}))">History ›</button></div>${e.setup?`<p class="muted" style="margin:0 0 8px">${esc(e.setup)}</p>`:''}${setTable(e,s.unit||'kg')}</div>`).join('')}
+ <div class="actions" style="margin-top:16px"><button class="btn" onclick="reorderSaved(decodeURIComponent(${arg}))">⇅ Reorder</button><button class="btn danger" onclick="deleteDetail(decodeURIComponent(${arg}))">Delete workout</button></div><div class="sheet-footer-sticky"><button class="btn primary" onclick="repeatDetail(decodeURIComponent(${arg}))">↺ Repeat workout</button></div>`,fromExercise?()=>openExerciseHistory(fromExercise):null);
+}
+function repeatDetail(id){let s=v3Session(id);if(!s)return;closeV3Sheet();repeatSession(s.id);}
+function deleteDetail(id){let s=v3Session(id);if(!s)return;closeV3Sheet();deleteSession(s.id);}
+function openExerciseHistory(name,backId){
+ const sessions=v3Sort().filter(s=>s.exercises.some(e=>norm(e.name)===norm(name)));
+ const rows=sessions.map(s=>{
+  const lifts=s.exercises.filter(e=>norm(e.name)===norm(name));
+  return `<div class="detail-lift"><div class="row"><div><strong>${esc(fmtDate(s.date))}</strong><div class="muted">${esc(s.name||'Workout')}</div></div><button class="detail-link" onclick="openWorkoutDetail(decodeURIComponent(${queryArg(s.id)}),decodeURIComponent(${queryArg(name)}))">Workout ›</button></div>${lifts.map(e=>setTable(e,s.unit||'kg')).join('')}</div>`;
+ });
+ showV3Sheet(name,`<p class="sheet-info">${sessions.length} past workout${sessions.length===1?'':'s'} with this exercise.</p>${rows.join('')||'<div class="empty">No previous performances yet.</div>'}`,backId?()=>openWorkoutDetail(backId):null);
+}
+/* Reordering uses whole objects, preserving sets, completion flags and setup. */
+let orderState=null;
+function orderItemName(item){return typeof item==='string'?item:item.name;}
+function drawOrder(){
+ const st=orderState;if(!st)return;
+ $('orderList').innerHTML=st.items.map((item,i)=>{
+  const name=orderItemName(item),sets=typeof item==='object'?item.sets:null;
+  return `<div class="order-item" data-pos="${i}"><button class="drag-handle" type="button" aria-label="Drag ${esc(name)}" title="Drag to move">⠿</button><span class="order-position">${i+1}</span><div class="order-name"><strong>${esc(name)}</strong>${sets?`<small>${sets.length} set${sets.length===1?'':'s'}</small>`:''}</div><div class="order-buttons"><button class="btn" onclick="orderMove(${i},-1)" aria-label="Move ${esc(name)} up" ${i===0?'disabled':''}>↑</button><button class="btn" onclick="orderMove(${i},1)" aria-label="Move ${esc(name)} down" ${i===st.items.length-1?'disabled':''}>↓</button>${st.kind==='program'?`<button class="btn danger" onclick="orderRemove(${i})" aria-label="Remove ${esc(name)}">×</button>`:''}</div></div>`;
+ }).join('')||'<div class="empty">Add an exercise below.</div>';
+ installOrderDrag();
+}
+function orderMove(i,step){
+ const st=orderState;if(!st||i+step<0||i+step>=st.items.length)return;
+ [st.items[i],st.items[i+step]]=[st.items[i+step],st.items[i]];drawOrder();
+ const target=$('orderList').querySelector('[data-pos="'+(i+step)+'"] .order-buttons button:nth-child('+(step===-1?1:2)+')');
+ if(target&&!target.disabled)target.focus({preventScroll:true});
+ if(target)target.closest('.order-item').scrollIntoView({block:'nearest'});
+}
+function orderRemove(i){if(!orderState)return;orderState.items.splice(i,1);drawOrder();}
+function orderAdd(){if(!orderState)return;const field=$('orderAdd');const additions=field.value.split(/[,\n]/).map(x=>x.trim()).filter(Boolean);if(!additions.length)return toast('Enter an exercise name');orderState.items.push(...additions);field.value='';drawOrder();field.focus();}
+function installOrderDrag(){
+ document.querySelectorAll('#orderList .drag-handle').forEach(handle=>{
+  handle.addEventListener('pointerdown',event=>{
+   if(event.button!==0||!orderState)return;event.preventDefault();
+   const list=$('orderList'),row=handle.closest('.order-item'),start=Number(row.dataset.pos),itemsBefore=[...orderState.items];let current=start;
+   row.classList.add('dragging');
+   const move=ev=>{
+    if(ev.pointerId!==event.pointerId)return;ev.preventDefault();
+    const hit=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('#orderList .order-item');
+    if(hit&&hit!==row){
+     const children=[...list.querySelectorAll('.order-item')],target=children.indexOf(hit);
+     if(target<0||target===current)return;
+     if(target>current)hit.after(row);else hit.before(row);
+     current=target;[...list.querySelectorAll('.order-item')].forEach((r,j)=>{r.querySelector('.order-position').textContent=j+1;});
+    }
+    const panel=$('v3Panel'),rect=panel.getBoundingClientRect();if(ev.clientY>rect.bottom-65)panel.scrollTop+=20;else if(ev.clientY<rect.top+65)panel.scrollTop-=20;
+   };
+   const end=ev=>{
+    if(ev.pointerId!==event.pointerId)return;
+    document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',end);document.removeEventListener('pointercancel',cancel);
+    if(orderState){const [item]=itemsBefore.splice(start,1);itemsBefore.splice(current,0,item);orderState.items=itemsBefore;drawOrder();}
+   };
+   const cancel=ev=>{current=start;end(ev);};
+   document.addEventListener('pointermove',move,{passive:false});document.addEventListener('pointerup',end);document.addEventListener('pointercancel',cancel);
+  });
+ });
+}
+function orderSheet(st){
+ const isProgram=st.kind==='program';
+ showV3Sheet(isProgram?(st.index==null?'New program':'Edit program'):'Exercise order',`
+ ${isProgram?`<div class="field order-name-input"><label for="orderProgramName">Program name</label><input id="orderProgramName" value="${esc(st.name)}" placeholder="e.g. Upper Body"></div>`:''}
+ <p class="sheet-info">Drag the handles or use the arrows to arrange the exercises.${isProgram?'':' Logged sets stay with each exercise.'}</p><div id="orderList" class="order-list"></div>
+ ${isProgram?`<div class="add-program-row"><input id="orderAdd" placeholder="Add exercise name" list="programExerciseNames" onkeydown="if(event.key==='Enter'){event.preventDefault();orderAdd();}"><datalist id="programExerciseNames">${[...new Set([...library,...data.templates.flatMap(t=>t.exercises),...data.sessions.flatMap(s=>s.exercises.map(e=>e.name))])].sort().map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist><button class="btn" onclick="orderAdd()">＋ Add</button></div>`:''}
+ ${st.kind==='draft'&&st.match!==-1?`<label style="display:flex;align-items:center;gap:9px;margin:15px 0;color:var(--dim2);font-size:13px"><input type="checkbox" id="orderSaveTemplate"> Also save this order to ${esc(data.templates[st.match].name)}</label>`:''}
+ <div class="sheet-footer-sticky"><button class="btn" onclick="cancelOrder()">Cancel</button><button class="btn primary" onclick="commitOrder()">${isProgram?'Save program':'Save order'}</button></div>`);
+ orderState=st;drawOrder();
+}
+function reorderDraft(){
+ if(data.draft.exercises.length<2)return toast('Add at least two exercises to reorder');
+ const names=data.draft.exercises.map(e=>e.name).sort().join('\u0000');
+ const match=data.templates.findIndex(t=>t.name===data.draft.name&&[...t.exercises].sort().join('\u0000')===names);
+ orderSheet({kind:'draft',items:[...data.draft.exercises],match});
+}
+function reorderSaved(id){const s=v3Session(id);if(!s)return;if(s.exercises.length<2)return toast('This workout only has one exercise');orderSheet({kind:'saved',id,items:[...s.exercises]});}
+function cancelOrder(){const st=orderState;if(st?.kind==='saved'){orderState=null;openWorkoutDetail(st.id);}else closeV3Sheet();}
+function commitOrder(){
+ const st=orderState;if(!st)return;
+ if(st.kind==='program'){
+  const name=$('orderProgramName').value.trim();if(!name)return toast('Enter a program name');if(!st.items.length)return toast('Add at least one exercise');
+  if(st.index==null)data.templates.push({name,exercises:[...st.items]});else data.templates[st.index]={...data.templates[st.index],name,exercises:[...st.items]};
+ }else if(st.kind==='draft'){
+  data.draft.exercises=[...st.items];if(st.match!==-1&&$('orderSaveTemplate')?.checked)data.templates[st.match].exercises=st.items.map(e=>e.name);
+ }else{
+  const s=v3Session(st.id);if(!s)return; s.exercises=[...st.items];
+ }
+ save();closeV3Sheet();render();
+ if(st.kind==='saved')openWorkoutDetail(st.id);
+ toast(st.kind==='program'?'Program saved':'Exercise order saved');
+}
+addTemplate=function(){orderSheet({kind:'program',index:null,name:'',items:[]});};
+editTemplate=function(i){const t=data.templates[i];if(t)orderSheet({kind:'program',index:i,name:t.name,items:[...t.exercises]});};
+/* Workout cards: direct exercise history, larger logging controls, reordering keeps all values. */
+renderExercises=function(){
+ $('exercises').innerHTML=data.draft.exercises.map((e,i)=>{
+  const last=v3Last(e.name);
+  return `<article class="workout">
+  <div class="workout-header"><div class="workout-index">${i+1}</div><div class="name-block"><h3>${esc(e.name)}</h3><div class="muted">${esc(e.setup||'')}${e.setup?' · ':''}${Number(e.rest)||90}s rest</div></div><div class="actions"><button class="btn small" onclick="renameEx(${i})" aria-label="Edit ${esc(e.name)}">Edit</button><button class="btn small danger" onclick="removeExercise(${i})" aria-label="Remove ${esc(e.name)}">×</button></div></div>
+  ${last?`<button class="last-performance" onclick="openExerciseHistory(decodeURIComponent(${queryArg(e.name)}))"><span><small>LAST TIME · ${esc(fmtDate(last.session.date))} · ${esc(last.session.unit||'kg')}</small>${esc(last.exercise.sets.map(setText).join('  /  '))}</span><strong aria-hidden="true">›</strong></button>`:'<div class="muted" style="padding:4px 6px">No previous performance</div>'}
+  <div class="setgrid head"><span>SET</span><span>${esc(data.unit.toUpperCase())}</span><span>REPS</span><span>DONE</span><span></span></div>
+  ${e.sets.map((s,j)=>`<div class="setgrid ${s.done?'complete':''}"><span class="set-idx">${j+1}</span><input type="number" min="0" step="any" inputmode="decimal" aria-label="Weight in ${esc(data.unit)} for set ${j+1}" value="${esc(s.weight)}" oninput="editSet(${i},${j},'weight',this.value)"><input type="number" min="0" step="any" inputmode="decimal" aria-label="Reps for set ${j+1}" value="${esc(s.reps)}" oninput="editSet(${i},${j},'reps',this.value)"><input type="checkbox" class="done" aria-label="Complete set ${j+1}" ${s.done?'checked':''} onchange="completeSet(${i},${j},this.checked)"><button class="btn danger" aria-label="Remove set ${j+1}" onclick="removeSet(${i},${j})">×</button></div>`).join('')}
+  <div class="workout-footer"><button class="btn small" onclick="addSet(${i})">＋ Add set</button>${v3Last(e.name,data.unit)?`<button class="btn small" onclick="prefillLast(${i})">↺ Copy last</button>`:''}<button class="btn small" onclick="timerStart(${Number(e.rest)||90})">◷ Rest</button></div></article>`;
+ }).join('')||'<div class="card empty">Add an exercise or start a saved program.<button class="btn full" style="margin-top:10px" onclick="go(\'programs\')">Choose a program</button></div>';
+ updateSetProgress();
+ $('reorderButton').disabled=data.draft.exercises.length<2;
+ $('finishTop').disabled=!data.draft.exercises.length;
+};
+const v3BaseRender=render;
+render=function(){
+ v3BaseRender();
+ const sessions=v3Sort(),active=data.draft.exercises.length>0;
+ $('homeTitle').textContent=active?'Workout in progress':'Ready to train?';
+ $('homeSubtitle').textContent=active?(data.draft.name||'Untitled workout')+' · '+data.draft.exercises.length+' exercises': 'Start a session or pick a saved program.';
+ $('homeTrain').textContent=active?'Resume workout →':'Start workout →';
+ $('recent').innerHTML=sessions.slice(0,4).map(s=>sessionCard(s)).join('')||'<div class="card empty">Your saved workouts will appear here.</div>';
+ $('templateButtons').innerHTML=data.templates.slice(0,6).map((t,i)=>`<button class="template-tile" onclick="startTemplate(${i})"><span class="template-name">${esc(t.name)}</span><span class="template-meta">${t.exercises.length} exercises</span><span class="template-arrow">›</span></button>`).join('')||'<div class="empty">Create a program first.</div>';
+ // In-place program editing does not touch history.
+ $('programList').innerHTML=data.templates.map((t,i)=>`<div class="program-card"><div class="row"><div><h3>${esc(t.name)}</h3><p class="muted">${t.exercises.length} exercises</p></div><button class="btn small primary" onclick="startTemplate(${i})">Start →</button></div><div class="muted">${esc(t.exercises.join(' · '))}</div><div class="actions"><button class="btn small" onclick="editTemplate(${i})">Edit / reorder</button><button class="btn small" onclick="programHistory(decodeURIComponent(${queryArg(t.name)}))">History</button><button class="btn small danger" onclick="deleteTemplate(${i})">Delete</button></div></div>`).join('')||'<div class="empty">Create your first program below.</div>';
+};
+// Always confirm replacing an in-progress workout, even if it has been reordered but no sets logged yet.
+startTemplate=function(i){
+ const t=data.templates[i];if(!t)return;
+ const draft=data.draft;
+ if(draft.name===t.name&&draft.exercises.length){go('train');toast('Continuing '+t.name);return;}
+ const begin=()=>{data.draft={name:t.name,date:today(),notes:'',exercises:t.exercises.map(n=>mkEx(n))};save();go('train');toast(t.name+' ready');};
+ if(draft.exercises.length||draft.notes||draft.name)askStudio({title:'Switch workout?',message:'Starting '+t.name+' replaces the unfinished workout. Saved workouts will stay in history.',confirm:'Start workout'},begin);else begin();
+};
+repeatSession=function(id){
+ const s=v3Session(id);if(!s)return;
+ const begin=()=>{data.draft={name:s.name,date:today(),notes:'',exercises:s.exercises.map(e=>({...clone(e),id:uid(),sets:e.sets.map(x=>({...x,weight:(s.unit||'kg')===data.unit?x.weight:'',reps:'',done:false}))}))};save();go('train');toast('Ready to repeat');};
+ const draft=data.draft;
+ if(draft.exercises.length||draft.notes||draft.name)askStudio({title:'Replace current workout?',message:'Your unfinished workout will be replaced. All saved history will remain.',confirm:'Repeat workout'},begin);else begin();
+};
+// Finish directly into History, showing the saved record.
+finish=function(){
+ const d=clone(data.draft);
+ d.exercises=d.exercises.map(e=>({...e,sets:e.sets.filter(s=>Number(s.reps)>0)})).filter(e=>e.sets.length);
+ if(!d.exercises.length)return toast('Log at least one set with reps');
+ d.name=(d.name||'').trim()||'Training session';d.date=d.date||today();
+ const commit=()=>{const id=uid();data.sessions.push({...d,id,unit:data.unit});data.draft={name:'',date:today(),notes:'',exercises:[]};timerStop();save();resetHistory();go('history');openWorkoutDetail(id);toast('Workout saved!');};
+ const pending=d.exercises.flatMap(e=>e.sets).filter(s=>!s.done).length;
+ if(pending){askStudio({title:'Finish workout?',message:pending+' logged set'+(pending===1?' is':'s are')+' not checked off. Saving will include all sets with reps entered.',confirm:'Save workout'},commit);}else commit();
+};
 
 render();timerDraw();
 </script></body></html>
