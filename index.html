@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090b0b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>IRONLOG STUDIO 3.0 — Training Journal</title><style>:root{color-scheme:dark;--bg:#090b0b;--surface:#111616;--panel:#151b1a;--panel2:#1a211f;--line:#27302d;--txt:#f6f8f2;--dim:#88938e;--dim2:#b4beb7;--lime:#d6fc66;--lime-soft:rgba(214,252,102,.10);--danger:#ff888a;--radius:23px;--shadow:0 24px 60px rgba(0,0,0,.18)}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090b0b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>IRONLOG STUDIO 4.0 — Training Logbook</title><style>:root{color-scheme:dark;--bg:#090b0b;--surface:#111616;--panel:#151b1a;--panel2:#1a211f;--line:#27302d;--txt:#f6f8f2;--dim:#88938e;--dim2:#b4beb7;--lime:#d6fc66;--lime-soft:rgba(214,252,102,.10);--danger:#ff888a;--radius:23px;--shadow:0 24px 60px rgba(0,0,0,.18)}
 :root[data-theme=ice]{--lime:#8de5f1;--lime-soft:rgba(141,229,241,.10)}
 :root[data-theme=rose]{--lime:#f9acbd;--lime-soft:rgba(249,172,189,.11)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;color:var(--txt);background:var(--bg);font:15px/1.5 -apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',sans-serif;min-height:100vh;overflow-x:hidden}body:before{content:"";position:fixed;inset:-30vh -30vw auto;min-height:55vh;pointer-events:none;background:radial-gradient(ellipse at 67% 3%,rgba(137,168,104,.075),transparent 55%);z-index:0}button,input,select,textarea{font:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--lime);outline-offset:2px}input,select,textarea{background:#0e1312;color:var(--txt);border:1px solid #34403b;border-radius:13px;padding:13px 14px;min-width:0;width:100%;font-size:16px;transition:border-color .18s,background .18s}input:focus,select:focus,textarea:focus{border-color:var(--lime);background:#111a16;outline:none}input[type=checkbox]{width:auto;accent-color:var(--lime)}input[type=date]{color-scheme:dark}input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}input[type=number]{-moz-appearance:textfield}textarea{resize:vertical}::selection{background:var(--lime);color:#0d100b}
@@ -113,45 +113,92 @@ nav button.active{border-bottom:2px solid var(--lime)}
 @media(max-width:370px){main{padding-left:10px;padding-right:10px}.hero h1{font-size:30px}.hero .btn{font-size:12px}.session-form .session-fields{grid-template-columns:1fr 130px}.session-body strong{font-size:15px}.order-item{gap:5px}.order-buttons .btn{width:35px;min-width:35px}.drag-handle{min-width:25px}}
 @media(min-width:760px){main{padding-left:24px;padding-right:24px}.hero h1{font-size:40px}.hero{padding:26px}.hero-actions{max-width:450px}.template-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.home-lower{grid-template-columns:1fr 1fr;gap:16px}.history-controls{grid-template-columns:1.1fr 1fr}.hist-toolbar,#historyCalendar,#historyDateChip{grid-column:1/-1}.v3-panel{padding:22px}.session-card{padding:15px 18px}.calendar{max-width:520px}.calendar-day{min-height:44px}}
 
+/* Logbook navigation and compact previous-set comparisons. */
+.logbook-controls{background:#17201b;border:1px solid var(--line);border-radius:19px;padding:14px;margin:12px 0;display:grid;gap:12px}
+.logbook-controls .field{margin:0}
+.logbook-controls label,.slot-mini-label{color:var(--dim2);font-size:12px;font-weight:700;display:block;margin-bottom:6px;letter-spacing:0;text-transform:none}
+.logbook-controls select{min-height:45px;padding:10px 12px}
+.month-nav{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;background:#101612;border:1px solid #334039;border-radius:13px;padding:4px}
+.month-nav strong{text-align:center;font-size:15px}
+.month-nav button{height:40px;min-height:40px;font-size:25px;padding:0}
+.day-tabs,.session-tabs{display:flex;align-items:stretch;gap:7px;overflow:auto;scrollbar-width:thin;padding-bottom:3px}
+.day-tab{white-space:nowrap;flex:0 0 auto;min-height:44px;padding:10px 13px;background:#232d26;border:1px solid #405045;color:var(--txt);font-size:13px;font-weight:700;border-radius:12px}
+.day-tab.active{background:var(--lime);color:#10140b;border-color:var(--lime)}
+.session-tab{min-width:46px;min-height:46px;flex:1 0 auto;position:relative;background:#222d25;border:1px solid #3b4d40;border-radius:11px;color:var(--txt);font-weight:750;display:flex;align-items:center;justify-content:center;gap:4px;font-size:15px}
+.session-tab.active{background:var(--lime);color:#10140b;border-color:var(--lime)}
+.session-tab.logged:not(.active),.session-tab.completed:not(.active){color:var(--lime);border-color:#6b8050}
+.session-tab small{font-size:12px}
+.session-tab.add-slot{background:#162019;color:var(--lime);border:1px dashed #637852;flex:0 0 45px;font-size:20px}
+.logbook-help{margin:0;color:var(--dim);font-size:12px}
+.slot-label{color:var(--lime);font-size:12px;font-weight:750;line-height:1.3;margin:4px 0 12px}
+.v4-setgrid{grid-template-columns:20px minmax(55px,1.1fr) minmax(51px,1fr) minmax(46px,.75fr) 32px 23px;gap:5px}
+.v4-setgrid.head{font-size:9px;letter-spacing:0;line-height:1.3}
+.v4-setgrid input[type=number]{font-size:16px;min-height:46px;padding:6px 2px}
+.v4-setgrid .done{width:23px;height:23px}
+.v4-setgrid .btn{width:23px;min-height:44px}
+.previous-set{font-family:inherit;color:#a4c17d;border:1px solid #334431;border-radius:9px;min-height:42px;background:#19271c;font-size:11px;font-weight:700;padding:3px;overflow-wrap:anywhere}
+.pr-tag{font-size:10px;color:#f5d675;border:1px solid #8f7835;border-radius:5px;padding:2px 4px;vertical-align:middle;white-space:nowrap}
+.logbook-meta{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:7px}
+.logbook-plan-actions{display:flex;gap:7px;align-items:center}.logbook-plan-actions select{flex:1;min-width:0}.logbook-plan-actions .btn{flex:none}
+.training-toolbar h2{font-size:20px}
+#train .train-toolbar{top:0;position:sticky}
+#liveTimerBar{position:fixed;bottom:calc(66px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:22;display:flex;align-items:center;justify-content:center;gap:12px;width:min(calc(100% - 28px),460px);background:#263826;border:1px solid #658751;border-radius:13px;padding:9px 12px;box-shadow:0 3px 25px #0009}
+#liveTimerBar strong{font-size:20px;font-variant-numeric:tabular-nums;color:var(--lime)}
+#liveTimerBar .btn{min-height:37px;padding:7px 10px}
+@media(max-width:365px){.v4-setgrid{grid-template-columns:17px minmax(47px,1fr) minmax(47px,1fr) minmax(42px,.8fr) 27px 22px;gap:3px}.logbook-controls{padding:10px}.previous-set{font-size:10px}.day-tab{padding:9px 11px}.session-tab{min-width:40px}}
+.order-name-button{font:inherit;font-weight:700;font-size:14px;line-height:1.3;display:block;text-align:left;color:var(--txt);border:0;background:none;padding:5px 0;overflow-wrap:anywhere;cursor:pointer}
+.order-name-button:hover{text-decoration:underline;color:var(--lime)}
+
 </style></head><body><header class="site-header">
-  <div class="logo-group"><div class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11M4 5l2-2 3 3-3 3-3-3 1-1m14 14 2-2-3-3-3 3 3 3 1-1M5 4 4 5m15 15 1-1"/></svg></div><div><div class="brand">IRON<b>LOG</b><span>STUDIO 3</span></div><div class="brand-caption">THE WORK IS THE REWARD</div></div></div>
+  <div class="logo-group"><div class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11M4 5l2-2 3 3-3 3-3-3 1-1m14 14 2-2-3-3-3 3 3 3 1-1M5 4 4 5m15 15 1-1"/></svg></div><div><div class="brand">IRON<b>LOG</b><span>STUDIO 4</span></div><div class="brand-caption">THE WORK IS THE REWARD</div></div></div>
   <div class="header-right"><span class="top-status"><span class="status-dot"></span> PRIVATE / OFFLINE</span><button aria-label="Open settings" class="round-btn" onclick="go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.9 1.9 0 0 0 .4 2.1l-1.7 1.7a1.9 1.9 0 0 0-2.1-.4c-.5.3-.8.8-.8 1.4v1h-2.4v-1c0-.6-.4-1.1-.9-1.3a1.9 1.9 0 0 0-2.1.3l-1.7-1.7a1.9 1.9 0 0 0 .4-2.1c-.3-.5-.8-.8-1.4-.8H6v-2.4h1c.6 0 1.1-.4 1.3-.9a1.9 1.9 0 0 0-.3-2.1l1.7-1.7a1.9 1.9 0 0 0 2.1.4c.5-.3.8-.8.8-1.4V5h2.4v1c0 .6.4 1.1.9 1.3a1.9 1.9 0 0 0 2.1-.3l1.7 1.7a1.9 1.9 0 0 0-.4 2.1c.3.5.8.8 1.4.8H22V14h-1c-.6 0-1.1.4-1.3.9Z" transform="translate(-1 -1) scale(.95)"/></svg></button></div>
 </header>
 <main>
 <section id="home" class="page">
 <div class="hero"><div class="hero-kicker">Training dashboard</div><h1 id="homeTitle">Ready to train?</h1><p id="homeSubtitle">Start a session or pick a saved program.</p><div class="hero-actions"><button class="btn primary" id="homeTrain" onclick="go('train')">Start workout →</button><button class="btn" onclick="openHistory()">Workout history</button></div></div>
-<div class="section-heading"><h2>Quick start</h2><button onclick="go('programs')">All programs ›</button></div><div id="templateButtons" class="template-grid"></div>
+<div class="section-heading"><div><h2>Training days</h2><small id="quickPlanLabel">My training plan</small></div><button onclick="go('programs')">Manage plan ›</button></div><div id="templateButtons" class="template-grid"></div>
 <div class="section-heading"><h2>Recent workouts</h2><button onclick="openHistory()">View all ›</button></div><div id="recent"></div>
 <div class="section-heading"><h2>Training overview</h2></div><div class="grid"><div class="metric"><strong id="mSessions">0</strong><small>Sessions</small></div><div class="metric"><strong id="mWeek">0</strong><small>Last 7 days</small></div><div class="metric"><strong id="mVolume">0</strong><small>Volume <span id="homeUnit">kg</span></small></div></div>
 <div class="home-lower"><div><div class="section-heading"><h2>Last 7 days</h2></div><div class="card"><div class="consistency"><div class="consistency-copy"><strong id="consistencyCount">0</strong><small>Days trained</small></div><div id="weekBars" class="week-bars"></div></div></div></div><div><div class="section-heading"><h2>Best lifts</h2><button onclick="go('progress')">View all ›</button></div><div class="card" id="homePR"></div></div></div>
 </section>
 <section id="train" class="page hide">
-<div class="page-head"><div class="session-head"><h1>Workout</h1><span class="pill" id="draftState">Autosaved</span></div></div>
-<div class="card session-form"><div class="session-fields"><div class="field"><label for="wName">Session name</label><input id="wName" placeholder="Upper Body" oninput="updateDraft('name',this.value)"></div><div class="field"><label for="wDate">Date</label><input type="date" id="wDate" onchange="updateDraft('date',this.value)"></div></div><details><summary>Session notes</summary><textarea rows="2" id="wNotes" placeholder="Notes" oninput="updateDraft('notes',this.value)"></textarea></details></div>
-<div class="train-toolbar"><div class="train-progress"><div class="session-progress"><span>Set progress</span><strong id="setsProgress">0 / 0 sets</strong></div><div class="bar"><div class="fill" id="setsProgressFill" style="width:0%"></div></div></div><button id="finishTop" class="btn primary" onclick="finish()">Finish workout</button></div>
+<div class="page-head"><div class="session-head"><h1>Training log</h1><span class="pill" id="draftState">Saved automatically</span></div></div>
+<div class="logbook-controls">
+<div class="field"><label for="trainPlan">Training plan</label><select id="trainPlan" onchange="switchPlan(this.value)"></select></div>
+<div><span class="slot-mini-label">Month</span><div class="month-nav"><button class="btn" onclick="changeLogMonth(-1)" aria-label="Previous training month">‹</button><strong id="logMonth"></strong><button class="btn" onclick="changeLogMonth(1)" aria-label="Next training month">›</button></div></div>
+<div><span class="slot-mini-label">Training day</span><div id="trainingDays" class="day-tabs"></div></div>
+<div><span class="slot-mini-label">Session</span><div id="sessionTabs" class="session-tabs"></div></div>
+<p class="logbook-help">Switch days or sessions anytime. Every entry saves automatically.</p>
+</div>
+<div id="noWorkout" class="card empty hide"><strong>Choose a training day or create a workout.</strong><button class="btn full" style="margin-top:12px" onclick="newLogWorkout()">＋ New workout</button></div>
+<div id="trainBody">
+<div class="slot-label" id="slotLabel"></div>
+<div class="card session-form"><div class="session-fields"><div class="field"><label for="wName">Workout name</label><input id="wName" placeholder="Upper" oninput="updateDraft('name',this.value)"></div><div class="field"><label for="wDate">Date</label><input type="date" id="wDate" onchange="updateDraft('date',this.value)"></div></div><details><summary>Notes and bodyweight (optional)</summary><div class="field"><label for="wBodyweight">Bodyweight (same unit as workout)</label><input id="wBodyweight" type="number" step="any" min="0" inputmode="decimal" placeholder="Optional" oninput="updateDraft('bodyweight',this.value)"></div><textarea rows="2" id="wNotes" placeholder="Notes" oninput="updateDraft('notes',this.value)"></textarea></details></div>
+<div class="train-toolbar"><div class="train-progress"><div class="session-progress"><span>Set progress</span><strong id="setsProgress">0 / 0 sets</strong></div><div class="bar"><div class="fill" id="setsProgressFill" style="width:0%"></div></div></div><button id="finishTop" class="btn primary" onclick="finish()">Mark complete</button></div>
 <div class="card rest-card"><div class="timer-box"><div class="timer-icon">◷</div><div class="timer-readout"><small>REST TIMER</small><strong id="clock">01:30</strong></div><span class="pill neutral" id="timerStatus">READY</span></div><div class="timer-presets"><button class="btn small" onclick="timerStart(60)">1 min</button><button class="btn small" onclick="timerStart(90)">1:30</button><button class="btn small" onclick="timerStart(180)">3 min</button><button class="btn small" onclick="timerPause()" id="pauseBtn">Pause</button><button class="btn small" onclick="timerStop()">Reset</button></div></div>
 <div class="section-heading"><div><h2>Exercises</h2><small id="exerciseCount">0 exercises</small></div><div class="exercise-toolbar"><button class="btn small" id="reorderButton" onclick="reorderDraft()">⇅ Reorder</button><button class="btn small" onclick="addExercise()">＋ Add</button></div></div>
-<div id="exercises"></div><button class="btn full add-exercise" onclick="addExercise()">＋ Add exercise</button><div class="finish-wrap"><button class="btn danger" onclick="clearDraft()">Discard</button><button class="btn primary" onclick="finish()">Finish workout →</button></div>
+<div id="exercises"></div><button class="btn full add-exercise" onclick="addExercise()">＋ Add exercise</button><div class="finish-wrap"><button class="btn danger" onclick="clearDraft()">Delete workout</button><button class="btn primary" id="finishBottom" onclick="finish()">Mark complete</button></div>
+</div>
 </section>
 <section id="history" class="page hide"><div class="page-head"><h1>Workout history</h1><p>Find and review every session.</p></div><div class="history-controls">
 <div class="search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input id="historySearch" type="search" aria-label="Search workouts" placeholder="Search workouts, exercises or dates" oninput="historyChanged()"></div>
 <div class="filter-row"><div><label for="historyProgram">Workout</label><select id="historyProgram" onchange="historyChanged()"><option value="">All workouts</option></select></div><div><label for="historyMonth">Month</label><select id="historyMonth" onchange="changeHistoryMonth()"><option value="">All months</option></select></div></div>
 <div class="hist-toolbar"><span class="history-count" id="historyCount" role="status"></span><div class="actions"><button class="btn small" id="calendarToggle" aria-expanded="false" onclick="toggleCalendar()">▦ Calendar</button><button class="btn small ghost" onclick="resetHistory()">Clear filters</button></div></div>
 <div id="historyCalendar" class="calendar hide"></div><div id="historyDateChip" class="hide"></div></div><div id="historyList"></div></section>
-<section id="progress" class="page hide"><div class="page-head"><h1>Progress</h1><p>Review your strength, volume and personal records.</p></div><div class="card"><div class="section-heading" style="margin:0 0 9px"><h2>Exercise analysis</h2><span class="pill neutral">STRENGTH</span></div><div class="field"><label for="progressExercise">Choose an exercise</label><select id="progressExercise" onchange="renderProgress()"></select></div><div id="progressContent"></div></div><div class="section-heading"><h2>Training volume</h2><small>Recent sessions</small></div><div class="card" id="volumeChart"></div><div class="section-heading"><h2>Personal records</h2><small>Estimated strength</small></div><div class="card" id="prList"></div></section>
-<section id="programs" class="page hide"><div class="page-head"><h1>Programs</h1><p>Build and arrange your workout templates.</p></div><div id="programList"></div><button class="btn full primary" style="margin-top:12px" onclick="addTemplate()">＋ Create new program</button></section>
-<section id="settings" class="page hide"><div class="page-head"><h1>Settings</h1><p>Appearance, preferences and backups.</p></div><div class="card"><h2>Look & feel</h2><div class="field"><label for="theme">Accent color</label><select id="theme" onchange="changeTheme()"><option value="acid">Electric lime</option><option value="ice">Arctic blue</option><option value="rose">Soft rose</option></select></div><div class="field"><label for="unit">Weight unit</label><select id="unit" onchange="changeUnit()"><option value="kg">Kilograms (kg)</option><option value="lb">Pounds (lb)</option></select><p class="muted">Changing this label does not convert previously logged numbers. Keep units consistent when reviewing records.</p></div></div><div class="card"><h2>Keep your progress safe</h2><p class="muted">Your sessions are stored locally in this browser or file viewer. Documents by Readdle might not preserve this storage when opening local HTML files. Keep an external backup.</p><div class="actions data-actions" style="margin:18px 0"><button class="btn primary" onclick="exportJSON()">↓ Backup JSON</button><button class="btn" onclick="exportCSV()">↓ Export CSV</button></div><div class="field"><label for="importFile">Restore from backup (JSON)</label><input type="file" id="importFile" accept=".json,application/json,text/plain" onchange="importJSON(event)"></div><div class="info-banner">Want to bring in your original IRONLOG or Workout Log PR data? Use its export and import the backup here. Local browser migration is also supported when both versions share storage.</div><button class="btn full ghost" style="margin-top:12px" onclick="migrateLocal()">↺ Detect older app data</button>
-<details class="portable-backup"><summary>Alternative: Copy / paste a text backup</summary><p class="muted">Use this when Documents doesn't allow JSON downloads. Copy the entire text to Notes or another safe location.</p><button class="btn full" onclick="showTextBackup()">Generate text backup</button><textarea id="textBackup" rows="5" readonly aria-label="Text backup" placeholder="Your backup text will appear here" style="margin-top:10px;font-size:12px"></textarea><button class="btn small" style="margin-top:7px" onclick="copyTextBackup()">Copy backup text</button><div class="field"><label for="pasteBackup">Restore from pasted text</label><textarea id="pasteBackup" rows="4" placeholder="Paste saved JSON here" style="font-size:12px"></textarea></div><button class="btn full ghost" onclick="restoreTextBackup()">Restore pasted backup</button></details></div><div class="card"><h2>Reset studio</h2><p class="muted">Permanently removes workouts, training templates, and draft from this app. Export your backup first.</p><button class="btn danger full" onclick="erase()">Delete all studio data</button></div><div class="muted" style="text-align:center;padding:18px">IRONLOG STUDIO · v3.0<br>Made for the discipline. No cloud account required.</div></section>
+<section id="progress" class="page hide"><div class="page-head"><h1>Progress</h1><p>Review your strength, volume and personal records.</p></div><div class="card"><div class="section-heading" style="margin:0 0 9px"><h2>Exercise analysis</h2><span class="pill neutral">STRENGTH</span></div><div class="field"><label for="progressExercise">Choose an exercise</label><select id="progressExercise" onchange="renderProgress()"></select></div><div class="actions"><button class="btn small" onclick="if($('progressExercise').value)openExerciseHistory($('progressExercise').value)">Full exercise history</button><button class="btn small" onclick="openLibrary()">Exercise library</button></div><div id="progressContent"></div></div><div class="section-heading"><h2>Training volume</h2><small>Recent sessions</small></div><div class="card" id="volumeChart"></div><div class="section-heading"><h2>Personal records</h2><small>Estimated strength</small></div><div class="card" id="prList"></div></section>
+<section id="programs" class="page hide"><div class="page-head"><h1>Training plans</h1><p>Build your training days. Open a day to log its current monthly session.</p></div><div class="card"><div class="field"><label for="programPlan">Active training plan</label><div class="logbook-plan-actions"><select id="programPlan" onchange="switchPlan(this.value)"></select><button class="btn small" onclick="editPlan()">Edit</button></div></div><button class="btn full" onclick="createPlan()">＋ New training plan</button></div><div class="section-heading"><h2>Training days</h2></div><div id="programList"></div><button class="btn full primary" style="margin-top:12px" onclick="addTemplate()">＋ Add training day</button><button class="btn full" style="margin-top:12px" onclick="openLibrary()">Exercise library · rename / link histories</button></section>
+<section id="settings" class="page hide"><div class="page-head"><h1>Settings</h1><p>Appearance, preferences and backups.</p></div><div class="card"><h2>Look & feel</h2><div class="field"><label for="theme">Accent color</label><select id="theme" onchange="changeTheme()"><option value="acid">Electric lime</option><option value="ice">Arctic blue</option><option value="rose">Soft rose</option></select></div><div class="field"><label for="unit">Weight unit</label><select id="unit" onchange="changeUnit()"><option value="kg">Kilograms (kg)</option><option value="lb">Pounds (lb)</option></select><p class="muted">New workouts use the selected unit. Existing workouts retain their original units and numbers.</p></div></div><div class="card"><h2>Exercises</h2><p class="muted">Rename movements or link old names to preserve one continuous exercise history.</p><button class="btn full" onclick="openLibrary()">Manage exercise library</button></div><div class="card"><h2>Keep your progress safe</h2><p class="muted">Your sessions are stored locally in this browser or file viewer. Documents by Readdle might not preserve this storage when opening local HTML files. Keep an external backup.</p><div class="actions data-actions" style="margin:18px 0"><button class="btn primary" onclick="exportJSON()">↓ Backup JSON</button><button class="btn" onclick="exportCSV()">↓ Export CSV</button></div><div class="field"><label for="importFile">Restore from backup (JSON)</label><input type="file" id="importFile" accept=".json,application/json,text/plain" onchange="importJSON(event)"></div><div class="info-banner">Want to bring in your original IRONLOG or Workout Log PR data? Use its export and import the backup here. Local browser migration is also supported when both versions share storage.</div><button class="btn full ghost" style="margin-top:12px" onclick="migrateLocal()">↺ Detect older app data</button>
+<details class="portable-backup"><summary>Alternative: Copy / paste a text backup</summary><p class="muted">Use this when Documents doesn't allow JSON downloads. Copy the entire text to Notes or another safe location.</p><button class="btn full" onclick="showTextBackup()">Generate text backup</button><textarea id="textBackup" rows="5" readonly aria-label="Text backup" placeholder="Your backup text will appear here" style="margin-top:10px;font-size:12px"></textarea><button class="btn small" style="margin-top:7px" onclick="copyTextBackup()">Copy backup text</button><div class="field"><label for="pasteBackup">Restore from pasted text</label><textarea id="pasteBackup" rows="4" placeholder="Paste saved JSON here" style="font-size:12px"></textarea></div><button class="btn full ghost" onclick="restoreTextBackup()">Restore pasted backup</button></details></div><div class="card"><h2>Reset studio</h2><p class="muted">Permanently removes workouts, training templates, and draft from this app. Export your backup first.</p><button class="btn danger full" onclick="erase()">Delete all studio data</button></div><div class="muted" style="text-align:center;padding:18px">IRONLOG STUDIO · v4.0<br>Made for the discipline. No cloud account required.</div></section>
 </main>
 <nav aria-label="Main navigation">
 <button id="nav-home" class="active" onclick="go('home')" aria-label="Dashboard"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Home</button>
 <button id="nav-train" onclick="go('train')" aria-label="Workout"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M3 9v6m3-9v12m3-10v8m6-8v8m3-10v12m3-9v6M9 12h6"/></svg></span>Train</button>
 <button id="nav-history" onclick="go('history')" aria-label="History"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v15H4zM8 3v4m8-4v4M4 10h16m-12 4h3m2 0h3m-8 4h3"/></svg></span>History</button>
 <button id="nav-progress" onclick="go('progress')" aria-label="Progress"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 16l5-5 4 3 6-9m-4 0h4v4"/></svg></span>Progress</button>
-<button id="nav-programs" onclick="go('programs')" aria-label="Programs"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>Programs</button>
+<button id="nav-programs" onclick="go('programs')" aria-label="Programs"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>Plans</button>
 </nav>
 <div id="exerciseSheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" onclick="if(event.target===this)closeExerciseSheet()"><div class="sheet"><div class="sheet-handle"></div><div class="sheet-toolbar"><button class="round-btn" aria-label="Close exercise picker" onclick="closeExerciseSheet()">✕</button></div><h2 id="sheetTitle">Add an exercise</h2><p class="muted" style="margin:0 0 14px">Choose an exercise or add your own.</p><input type="search" id="exerciseSearch" placeholder="Search movements..." oninput="filterExerciseOptions()" aria-label="Search exercises"><div id="exerciseOptions" class="sheet-result"></div><div class="field"><label for="customExerciseName">Custom exercise</label><input id="customExerciseName" placeholder="Name your exercise" onkeydown="if(event.key==='Enter')addCustomExercise()"></div><button class="btn primary full" onclick="addCustomExercise()">＋ Add custom exercise</button></div></div>
-<div id="v3Sheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="v3Title" onclick="if(event.target===this)closeV3Sheet()"><div class="v3-panel" id="v3Panel"><div class="sheet-handle"></div><div class="sheet-toolbar"><button id="v3Back" class="round-btn hide" aria-label="Back" onclick="backV3Sheet()">‹</button><h2 id="v3Title"></h2><button id="v3Close" class="round-btn" aria-label="Close details" onclick="closeV3Sheet()">×</button></div><div id="v3Content"></div></div></div><div id="toast" role="status" aria-live="polite"></div>
+<div id="v3Sheet" class="sheet-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="v3Title" onclick="if(event.target===this)closeV3Sheet()"><div class="v3-panel" id="v3Panel"><div class="sheet-handle"></div><div class="sheet-toolbar"><button id="v3Back" class="round-btn hide" aria-label="Back" onclick="backV3Sheet()">‹</button><h2 id="v3Title"></h2><button id="v3Close" class="round-btn" aria-label="Close details" onclick="closeV3Sheet()">×</button></div><div id="v3Content"></div></div></div><div id="liveTimerBar" class="hide"><span id="liveTimerStatus" class="muted">Resting</span><strong id="liveTimerValue">01:30</strong><button class="btn small" id="liveTimerPause" onclick="timerPause()">Pause</button><button class="btn small" onclick="timerStop()">Stop</button></div><div id="toast" role="status" aria-live="polite"></div>
 <div id="studioModal" class="studio-modal" role="dialog" aria-modal="true" aria-labelledby="studioModalTitle" aria-hidden="true"><div class="studio-modal-panel"><span class="eyebrow">IRONLOG / CONFIRMATION</span><h2 id="studioModalTitle"></h2><p id="studioModalMessage"></p><div id="studioModalFields"></div><div class="studio-modal-actions"><button type="button" class="btn" id="studioModalCancel">Cancel</button><button type="button" class="btn primary" id="studioModalConfirm">Continue</button></div></div></div>
 <script>
 const KEY='ironlog-fusion-v1';const $=id=>document.getElementById(id);const today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const uid=()=>String(Date.now())+'-'+Math.random().toString(36).slice(2,8);const clone=x=>JSON.parse(JSON.stringify(x));
@@ -162,7 +209,7 @@ function mkEx(name){return {id:uid(),name,rest:90,setup:'',sets:[{weight:'',reps
 function updateDraft(k,v){data.draft[k]=v;save()}function addExercise(){let n=prompt('Exercise name');if(!n||!n.trim())return;data.draft.exercises.push(mkEx(n.trim()));save();renderExercises()}function renameEx(i){let e=data.draft.exercises[i],n=prompt('Exercise name',e.name);if(n&&n.trim())e.name=n.trim();let r=prompt('Rest seconds',String(e.rest||90));if(r!==null&&Number(r)>=0)e.rest=Number(r);let setup=prompt('Machine / seat / setup notes',e.setup||'');if(setup!==null)e.setup=setup;save();renderExercises()}function removeExercise(i){if(!confirm('Remove this exercise?'))return;data.draft.exercises.splice(i,1);save();renderExercises()}function addSet(i){let sets=data.draft.exercises[i].sets;let last=sets[sets.length-1];sets.push({weight:last?.weight||'',reps:last?.reps||'',done:false});save();renderExercises()}function removeSet(i,j){data.draft.exercises[i].sets.splice(j,1);save();renderExercises()}function editSet(i,j,k,v){data.draft.exercises[i].sets[j][k]=v;save()}function previous(name){for(const s of [...data.sessions].sort((a,b)=>b.date.localeCompare(a.date))){let e=s.exercises.find(x=>x.name.toLowerCase()===name.toLowerCase());if(e)return e.sets.map(x=>[x.weight,x.reps].join(' × ')).join(' · ')}return ''}
 function renderExercises(){$('exercises').innerHTML=data.draft.exercises.map((e,i)=>`<div class="workout"><div class="row"><div><h3>${esc(e.name)}</h3><div class="muted">${esc(e.setup||'')} ${e.rest?'· '+e.rest+'s rest':''}</div></div><div class="actions" style="flex:0 0 auto"><button class="btn small" onclick="renameEx(${i})">Edit</button><button class="btn small danger" onclick="removeExercise(${i})">×</button></div></div>${previous(e.name)?`<p class="muted">Last: ${esc(previous(e.name))}</p>`:''}<div class="setgrid head"><span>#</span><span>${esc(data.unit)}</span><span>Reps</span><span>✓</span><span></span></div>${e.sets.map((s,j)=>`<div class="setgrid"><span class="muted">${j+1}</span><input type="number" min="0" step="any" inputmode="decimal" aria-label="Weight" value="${esc(s.weight)}" oninput="editSet(${i},${j},'weight',this.value)"><input type="number" min="0" step="any" inputmode="decimal" aria-label="Reps" value="${esc(s.reps)}" oninput="editSet(${i},${j},'reps',this.value)"><input type="checkbox" class="done" aria-label="Completed" ${s.done?'checked':''} onchange="editSet(${i},${j},'done',this.checked);if(this.checked)timerStart(${Number(e.rest)||90})"><button class="btn small danger" aria-label="Delete set" onclick="removeSet(${i},${j})">×</button></div>`).join('')}<div class="actions"><button class="btn small" onclick="addSet(${i})">＋ Set</button><button class="btn small" onclick="timerStart(${Number(e.rest)||90})">◷ Rest ${e.rest||90}s</button></div></div>`).join('')}
 function clearDraft(){if(!confirm('Discard the current workout?'))return;data.draft={name:'',date:today(),notes:'',exercises:[]};save();render()}function finish(){let d=data.draft;if(!d.exercises.length)return toast('Add an exercise first');if(!d.exercises.some(e=>e.sets.some(s=>s.reps!==''&&Number(s.reps)>0)))return toast('Log some reps first');data.sessions.push({...clone(d),id:uid(),unit:data.unit});data.draft={name:'',date:today(),notes:'',exercises:[]};save();toast('Workout saved!');go('home')}
-const vol=s=>s.exercises.reduce((a,e)=>a+e.sets.reduce((b,x)=>b+(Number(x.weight)||0)*(Number(x.reps)||0),0),0);const fmt=n=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:1});const sorted=()=>[...data.sessions].sort((a,b)=>b.date.localeCompare(a.date));function summary(s){return `<div class="record"><div class="row"><strong>${esc(s.name||'Workout')}</strong><span class="pill">${esc(s.date)}</span></div><p class="muted">${s.exercises.length} exercises · ${fmt(vol(s))} ${esc(s.unit||'kg')} volume</p>${s.exercises.map(e=>`<div class="muted" style="margin:5px 0">${esc(e.name)} — ${e.sets.map(x=>esc(x.weight||0)+' × '+esc(x.reps||0)).join(' · ')}</div>`).join('')}${s.notes?`<p class="muted">${esc(s.notes)}</p>`:''}<div class="actions"><button class="btn small" onclick="repeatSession('${s.id}')">Repeat</button><button class="btn small danger" onclick="deleteSession('${s.id}')">Delete</button></div></div>`}function repeatSession(id){let s=data.sessions.find(x=>x.id===id);if(!s)return;if(data.draft.exercises.length&&!confirm('Replace current draft?'))return;data.draft={name:s.name,date:today(),notes:'',exercises:s.exercises.map(e=>({...clone(e),id:uid(),sets:e.sets.map(x=>({...x,done:false}))}))};save();go('train')}function deleteSession(id){if(!confirm('Delete this workout?'))return;data.sessions=data.sessions.filter(s=>s.id!==id);save();render()}
+const vol=s=>s.exercises.reduce((a,e)=>a+e.sets.reduce((b,x)=>b+(Number(x.weight)||0)*(Number(x.reps)||0),0),0);const fmt=n=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:1});const sorted=()=>data.sessions.filter(hasWorkoutData).slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));function summary(s){return `<div class="record"><div class="row"><strong>${esc(s.name||'Workout')}</strong><span class="pill">${esc(s.date)}</span></div><p class="muted">${s.exercises.length} exercises · ${fmt(vol(s))} ${esc(s.unit||'kg')} volume</p>${s.exercises.map(e=>`<div class="muted" style="margin:5px 0">${esc(e.name)} — ${e.sets.map(x=>esc(x.weight||0)+' × '+esc(x.reps||0)).join(' · ')}</div>`).join('')}${s.notes?`<p class="muted">${esc(s.notes)}</p>`:''}<div class="actions"><button class="btn small" onclick="repeatSession('${s.id}')">Repeat</button><button class="btn small danger" onclick="deleteSession('${s.id}')">Delete</button></div></div>`}function repeatSession(id){let s=data.sessions.find(x=>x.id===id);if(!s)return;if(data.draft.exercises.length&&!confirm('Replace current draft?'))return;data.draft={name:s.name,date:today(),notes:'',exercises:s.exercises.map(e=>({...clone(e),id:uid(),sets:e.sets.map(x=>({...x,done:false}))}))};save();go('train')}function deleteSession(id){if(!confirm('Delete this workout?'))return;data.sessions=data.sessions.filter(s=>s.id!==id);save();render()}
 function bests(){let map={};for(let s of data.sessions)for(let e of s.exercises)for(let x of e.sets){let w=Number(x.weight)||0,r=Number(x.reps)||0;if(r<=0)continue;let k=e.name.toLowerCase(),score=w*(1+r/30);if(!map[k]||score>map[k].score)map[k]={name:e.name,w,r,score,date:s.date,unit:s.unit||'kg'}}return Object.values(map).sort((a,b)=>b.score-a.score)}function renderHistory(){let q=$('historySearch').value.trim().toLowerCase();let arr=sorted().filter(s=>[s.name,...s.exercises.map(e=>e.name)].join(' ').toLowerCase().includes(q));$('historyList').innerHTML=arr.length?arr.map(summary).join(''):'<div class="empty">No matching workouts</div>'}
 function renderProgress(){let n=$('progressExercise').value;let points=sorted().reverse().flatMap(s=>s.exercises.filter(e=>e.name===n).map(e=>({date:s.date,weight:Math.max(0,...e.sets.filter(x=>Number(x.reps)>0).map(x=>Number(x.weight)||0)),volume:e.sets.reduce((a,x)=>a+(Number(x.weight)||0)*(Number(x.reps)||0),0)})));if(!points.length){$('progressContent').innerHTML='<div class="empty">Log this exercise to see progress.</div>';return}let max=Math.max(1,...points.map(x=>x.weight));let coords=points.map((x,i)=>`${15+i*290/Math.max(1,points.length-1)},${140-x.weight*115/max}`).join(' ');$('progressContent').innerHTML=`<div class="grid"><div class="metric"><small>Best weight</small><strong>${fmt(max)}</strong></div><div class="metric"><small>Sessions</small><strong>${points.length}</strong></div><div class="metric"><small>Latest</small><strong>${fmt(points.at(-1).weight)}</strong></div></div><h3 style="margin-top:16px">Top weight over time</h3><svg class="chart" viewBox="0 0 320 160" preserveAspectRatio="none" aria-label="Progress chart"><line x1="10" y1="140" x2="310" y2="140" stroke="#526454"/><polyline fill="none" stroke="#c8f135" stroke-width="3" points="${coords}"/>${points.map((x,i)=>`<circle cx="${15+i*290/Math.max(1,points.length-1)}" cy="${140-x.weight*115/max}" r="3.5" fill="#c8f135"/>`).join('')}</svg><p class="muted">${esc(points[0].date)} → ${esc(points.at(-1).date)} · Track in a consistent unit</p>`}
 function render(){let ss=sorted(),week=Date.now()-7*86400000;$('mSessions').textContent=ss.length;$('mWeek').textContent=ss.filter(s=>new Date(s.date+'T12:00:00').getTime()>=week).length;$('mVolume').textContent=fmt(ss.reduce((a,s)=>a+vol(s),0));$('templateButtons').innerHTML=data.templates.slice(0,6).map((t,i)=>`<button class="btn small" style="margin:3px" onclick="startTemplate(${i})">${esc(t.name)} ↗</button>`).join('');$('recent').innerHTML=ss.length?ss.slice(0,2).map(summary).join(''):'<div class="empty">Your first workout starts here.</div>';$('homePR').innerHTML=bests().slice(0,3).map(x=>`<div class="record row"><span>${esc(x.name)}</span><strong>${fmt(x.w)} ${esc(x.unit)} × ${fmt(x.r)}</strong></div>`).join('')||'<div class="empty">Personal records will appear here.</div>';$('wName').value=data.draft.name||'';$('wDate').value=data.draft.date||today();$('wNotes').value=data.draft.notes||'';renderExercises();renderHistory();let names=[...new Set(data.sessions.flatMap(s=>s.exercises.map(e=>e.name)))].sort();let sel=$('progressExercise'),v=sel.value;sel.innerHTML=names.map(n=>`<option>${esc(n)}</option>`).join('');if(names.includes(v))sel.value=v;renderProgress();let mx=Math.max(1,...ss.slice(0,12).map(vol));$('volumeChart').innerHTML=ss.slice(0,12).reverse().map(s=>`<div class="row muted"><span>${esc(s.date)} · ${esc(s.name)}</span><strong>${fmt(vol(s))}</strong></div><div class="bar"><div class="fill" style="width:${Math.max(0,vol(s)/mx*100)}%"></div></div>`).join('')||'<div class="empty">No volume logged yet.</div>';$('prList').innerHTML=bests().map(x=>`<div class="record row"><div><strong>${esc(x.name)}</strong><div class="muted">${esc(x.date)} · estimated 1RM ${fmt(x.score)} ${esc(x.unit)}</div></div><strong>${fmt(x.w)} × ${fmt(x.r)}</strong></div>`).join('')||'<div class="empty">No PRs yet.</div>';$('programList').innerHTML=data.templates.map((t,i)=>`<div class="record"><div class="row"><div><strong>${esc(t.name)}</strong><div class="muted">${t.exercises.length} exercises · ${esc(t.exercises.join(', '))}</div></div><button class="btn small primary" onclick="startTemplate(${i})">Start</button></div><div class="actions" style="margin-top:8px"><button class="btn small" onclick="editTemplate(${i})">Edit</button><button class="btn small danger" onclick="deleteTemplate(${i})">Delete</button></div></div>`).join('');$('unit').value=data.unit}
@@ -207,14 +254,14 @@ summary=function(s){return `<div class="record"><div class="row"><strong>${esc(s
 renderHistory=function(){let q=$('historySearch').value.trim().toLowerCase(),arr=sorted().filter(s=>[s.name,...s.exercises.map(e=>e.name)].join(' ').toLowerCase().includes(q));$('historyList').innerHTML=arr.length?arr.map(summary).join(''):'<div class="empty">No sessions found.<br>Every great log starts with day one.</div>';};
 renderProgress=function(){
  const name=$('progressExercise').value;
- const pts=sorted().reverse().flatMap(s=>s.exercises.filter(e=>e.name===name).map(e=>({date:s.date,weight:Math.max(0,...e.sets.filter(x=>Number(x.reps)>0).map(x=>Number(x.weight)||0)),volume:e.sets.reduce((a,x)=>a+(Number(x.weight)||0)*(Number(x.reps)||0),0)})));
+ const pts=sorted().reverse().filter(s=>(s.unit||'kg')===data.unit).flatMap(s=>s.exercises.filter(e=>e.name===name&&e.sets.some(x=>Number(x.reps)>0)).map(e=>({date:s.date,weight:Math.max(0,...e.sets.filter(x=>Number(x.reps)>0).map(x=>Number(x.weight)||0)),volume:e.sets.reduce((a,x)=>a+(Number(x.weight)||0)*(Number(x.reps)||0),0)})));
  if(!pts.length){$('progressContent').innerHTML='<div class="empty">Log a session to see your strength curve.</div>';return;}
  const max=Math.max(1,...pts.map(x=>x.weight)),min=0,curve=pts.map((p,i)=>[16+i*288/Math.max(1,pts.length-1),150-(p.weight-min)/(max-min)*115]);
  const path=curve.map(([x,y],i)=>(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)).join(' ');
  const area=path+` L ${curve.at(-1)[0].toFixed(2)} 150 L ${curve[0][0].toFixed(2)} 150 Z`;
  $('progressContent').innerHTML=`<div class="grid" style="margin-top:18px"><div class="metric"><strong>${fmt(max)}</strong><small>Best ${esc(data.unit)}</small></div><div class="metric"><strong>${pts.length}</strong><small>Sessions</small></div><div class="metric"><strong>${fmt(pts.at(-1).weight)}</strong><small>Latest ${esc(data.unit)}</small></div></div><div class="chart-card"><div class="row"><strong style="font-size:12px">Top working weight</strong><span class="eyebrow">TREND ↗</span></div><svg class="chart" viewBox="0 0 320 170" preserveAspectRatio="none" role="img" aria-label="Chart of your top weight over time"><defs><linearGradient id="progressGradient" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--lime)" stop-opacity=".3"/><stop offset="1" stop-color="var(--lime)" stop-opacity="0"/></linearGradient></defs><path d="M16 35H304 M16 92H304 M16 150H304" stroke="#324036" stroke-width="1" stroke-dasharray="3 5"/><path d="${area}" fill="url(#progressGradient)"/><path d="${path}" fill="none" stroke="var(--lime)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${curve.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="var(--lime)" stroke="#17221b" stroke-width="2"/>`).join('')}</svg><div class="chart-axis"><span>${esc(fmtDate(pts[0].date))}</span><span>${esc(fmtDate(pts.at(-1).date))}</span></div></div>`;
 };
-function buildWeekBars(){const days=['S','M','T','W','T','F','S'];const used=new Set(data.sessions.map(s=>s.date)),d=new Date();let bars='',count=0;for(let i=6;i>=0;i--){let day=new Date(d.getFullYear(),d.getMonth(),d.getDate()-i);let key=[day.getFullYear(),String(day.getMonth()+1).padStart(2,'0'),String(day.getDate()).padStart(2,'0')].join('-');let active=used.has(key);if(active)count++;bars+=`<div class="week-bar" title="${key}"><span class="${active?'active':''}"></span><small>${days[day.getDay()]}</small></div>`;} $('weekBars').innerHTML=bars;$('consistencyCount').innerHTML=count+'<span style="font-size:16px;color:var(--dim)">/7</span>';}
+function buildWeekBars(){const days=['S','M','T','W','T','F','S'];const used=new Set(v3Sort().map(s=>s.date)),d=new Date();let bars='',count=0;for(let i=6;i>=0;i--){let day=new Date(d.getFullYear(),d.getMonth(),d.getDate()-i);let key=[day.getFullYear(),String(day.getMonth()+1).padStart(2,'0'),String(day.getDate()).padStart(2,'0')].join('-');let active=used.has(key);if(active)count++;bars+=`<div class="week-bar" title="${key}"><span class="${active?'active':''}"></span><small>${days[day.getDay()]}</small></div>`;} $('weekBars').innerHTML=bars;$('consistencyCount').innerHTML=count+'<span style="font-size:16px;color:var(--dim)">/7</span>';}
 render=function(){
  applyTheme();
  let ss=sorted(),week=Date.now()-7*86400000;
@@ -338,11 +385,11 @@ restoreTextBackup=function(){try{const raw=$('pasteBackup').value.trim();if(!raw
 })();
 
 /* IRONLOG Studio 3: compatible with the Studio 2.1 storage and backups. */
-const v3Sort=()=>data.sessions.map((s,i)=>({s,i})).sort((a,b)=>String(b.s.date||'').localeCompare(String(a.s.date||''))||b.i-a.i).map(x=>x.s);
+const v3Sort=()=>data.sessions.map((s,i)=>({s,i})).filter(x=>hasWorkoutData(x.s)).sort((a,b)=>String(b.s.date||'').localeCompare(String(a.s.date||''))||b.i-a.i).map(x=>x.s);
 const v3Session=id=>data.sessions.find(s=>String(s.id)===String(id));
 const norm=v=>String(v??'').trim().toLowerCase();
 const monthText=key=>new Date(key+'-01T12:00:00').toLocaleDateString(undefined,{month:'long',year:'numeric'});
-const nsets=s=>s.exercises.reduce((n,e)=>n+e.sets.length,0);
+const nsets=s=>s.exercises.reduce((n,e)=>n+e.sets.filter(loggedSet).length,0);
 const setText=s=>String(s.weight??'')===''?'BW × '+(s.reps??'—'):(s.weight??'—')+' × '+(s.reps??'—');
 const dateParts=d=>{const dt=new Date(String(d)+'T12:00:00');return isFinite(dt.getTime())?[dt.getDate(),dt.toLocaleDateString(undefined,{month:'short'})]:['—','—'];};
 const queryArg=s=>"'"+safeArg(s)+"'";
@@ -357,7 +404,7 @@ prefillLast=function(i){
 let historyDate='',historyCalendarOpen=false,calendarMonth=today().slice(0,7),histLimit=40;
 function sessionCard(s,preview=true){
  const [day,mon]=dateParts(s.date),encoded=queryArg(s.id);
- return `<button type="button" class="session-card" onclick="openWorkoutDetail(decodeURIComponent(${encoded}))" aria-label="View ${esc(s.name||'Workout')} on ${esc(fmtDate(s.date))}"><span class="session-date"><strong>${esc(day)}</strong><span>${esc(mon)}</span></span><span class="session-body"><strong>${esc(s.name||'Workout')}</strong><small>${s.exercises.length} exercises · ${nsets(s)} sets · ${fmt(vol(s))} ${esc(s.unit||'kg')}</small>${preview?`<small class="session-preview">${esc(s.exercises.map(e=>e.name).join(' · '))}</small>`:''}</span><span class="session-chevron" aria-hidden="true">›</span></button>`;
+ return `<button type="button" class="session-card" onclick="openWorkoutDetail(decodeURIComponent(${encoded}))" aria-label="View ${esc(s.name||'Workout')} on ${esc(fmtDate(s.date))}"><span class="session-date"><strong>${esc(day)}</strong><span>${esc(mon)}</span></span><span class="session-body"><strong>${esc(s.name||'Workout')}</strong><small>${s.sessionNumber?'Session '+s.sessionNumber+' · ':''}${s.status==='open'?'Logged · ':''}${nsets(s)} sets · ${fmt(vol(s))} ${esc(s.unit||'kg')}</small>${preview?`<small class="session-preview">${esc(s.exercises.map(e=>e.name).join(' · '))}</small>`:''}</span><span class="session-chevron" aria-hidden="true">›</span></button>`;
 }
 summary=sessionCard;
 function historyChanged(){histLimit=40;renderHistory();}
@@ -375,7 +422,7 @@ function renderCalendar(){
  $('calendarToggle').setAttribute('aria-expanded',String(historyCalendarOpen));
  if(!historyCalendarOpen)return;
  const d=new Date(calendarMonth+'-01T12:00:00'),year=d.getFullYear(),month=d.getMonth();
- const off=(d.getDay()+6)%7,days=new Date(year,month+1,0).getDate(),used=new Set(data.sessions.map(s=>s.date));
+ const off=(d.getDay()+6)%7,days=new Date(year,month+1,0).getDate(),used=new Set(v3Sort().map(s=>s.date));
  let cells=['M','T','W','T','F','S','S'].map(day=>'<span class="weekday">'+day+'</span>').join('')+'<span></span>'.repeat(off);
  for(let i=1;i<=days;i++){const date=calendarMonth+'-'+String(i).padStart(2,'0'),has=used.has(date);cells+=`<button class="calendar-day ${has?'has-session':''} ${date===historyDate?'selected':''}" ${has?'':'disabled'} aria-label="${esc(fmtDate(date))}${has?', workouts logged':', no workouts'}" onclick="setHistoryDate('${date}')">${i}${has?'<span class="dot"></span>':''}</button>`;}
  $('historyCalendar').innerHTML=`<div class="calendar-top"><button class="round-btn" onclick="shiftMonth(-1)" aria-label="Previous month">‹</button><strong>${esc(monthText(calendarMonth))}</strong><button class="round-btn" onclick="shiftMonth(1)" aria-label="Next month">›</button></div><div class="calendar-grid">${cells}</div><p class="muted" style="margin:8px 0 0">Highlighted days contain workouts. Tap one to view them.</p>`;
@@ -390,7 +437,7 @@ renderHistory=function(){
  fillFilter(nameSel,programs,'All workouts');fillFilter(monthSel,months,'All months',monthText);
  const q=norm($('historySearch').value),terms=q.split(/\s+/).filter(Boolean);
  const arr=all.filter(s=>{
-   const text=norm([s.name||'Workout',s.date,fmtDate(s.date),s.notes,...s.exercises.map(e=>e.name)].join(' '));
+   const text=norm([s.name||'Workout',s.date,fmtDate(s.date),s.notes,...s.exercises.flatMap(e=>[e.name,...(data.exerciseCatalog[e.exerciseId]?.aliases||[])])].join(' '));
    return (!nameSel.value||(s.name||'Workout')===nameSel.value)&&(!monthSel.value||String(s.date).startsWith(monthSel.value))&&(!historyDate||s.date===historyDate)&&terms.every(t=>text.includes(t));
  });
  $('historyCount').textContent=arr.length+' workout'+(arr.length===1?'':'s')+(arr.length!==all.length?' of '+all.length:'');
@@ -427,19 +474,19 @@ function setTable(e,unit){
 function openWorkoutDetail(id,fromExercise){
  const s=v3Session(id);if(!s)return toast('Workout not found');
  const arg=queryArg(id);
- showV3Sheet(s.name||'Workout',`<div class="history-day-title">${esc(fmtDate(s.date))}</div><div class="detail-metrics"><div><strong>${s.exercises.length}</strong><small>Exercises</small></div><div><strong>${nsets(s)}</strong><small>Sets</small></div><div><strong>${fmt(vol(s))}</strong><small>Volume (${esc(s.unit||'kg')})</small></div></div>${s.notes?`<p class="detail-note">${esc(s.notes)}</p>`:''}
+ showV3Sheet(s.name||'Workout',`<div class="history-day-title">${esc(fmtDate(s.date))}${s.sessionNumber?' · Session '+s.sessionNumber:''} · ${s.status==='complete'?'Completed':'Auto-saved'}</div><div class="detail-metrics"><div><strong>${s.exercises.length}</strong><small>Exercises</small></div><div><strong>${nsets(s)}</strong><small>Sets</small></div><div><strong>${fmt(vol(s))}</strong><small>Volume (${esc(s.unit||'kg')})</small></div></div>${s.notes?`<p class="detail-note">${esc(s.notes)}</p>`:''}
  ${s.exercises.map((e,i)=>`<div class="detail-lift"><div class="row"><h3>${i+1}. ${esc(e.name)}</h3><button class="detail-link" onclick="openExerciseHistory(decodeURIComponent(${queryArg(e.name)}),decodeURIComponent(${arg}))">History ›</button></div>${e.setup?`<p class="muted" style="margin:0 0 8px">${esc(e.setup)}</p>`:''}${setTable(e,s.unit||'kg')}</div>`).join('')}
- <div class="actions" style="margin-top:16px"><button class="btn" onclick="reorderSaved(decodeURIComponent(${arg}))">⇅ Reorder</button><button class="btn danger" onclick="deleteDetail(decodeURIComponent(${arg}))">Delete workout</button></div><div class="sheet-footer-sticky"><button class="btn primary" onclick="repeatDetail(decodeURIComponent(${arg}))">↺ Repeat workout</button></div>`,fromExercise?()=>openExerciseHistory(fromExercise):null);
+ <div class="actions" style="margin-top:16px"><button class="btn" onclick="reorderSaved(decodeURIComponent(${arg}))">⇅ Reorder</button><button class="btn danger" onclick="deleteDetail(decodeURIComponent(${arg}))">Delete workout</button></div><div class="sheet-footer-sticky"><button class="btn primary" onclick="editHistoryWorkout(decodeURIComponent(${arg}))">Open / edit workout</button><button class="btn" onclick="repeatDetail(decodeURIComponent(${arg}))">↺ Repeat</button></div>`,fromExercise?()=>openExerciseHistory(fromExercise):null);
 }
 function repeatDetail(id){let s=v3Session(id);if(!s)return;closeV3Sheet();repeatSession(s.id);}
 function deleteDetail(id){let s=v3Session(id);if(!s)return;closeV3Sheet();deleteSession(s.id);}
 function openExerciseHistory(name,backId){
- const sessions=v3Sort().filter(s=>s.exercises.some(e=>norm(e.name)===norm(name)));
+ const identity=findCatalog(name);const sessions=v3Sort().filter(s=>s.exercises.some(e=>(identity?e.exerciseId===identity.id:norm(e.name)===norm(name))&&e.sets.some(loggedSet)));
  const rows=sessions.map(s=>{
-  const lifts=s.exercises.filter(e=>norm(e.name)===norm(name));
+  const lifts=s.exercises.filter(e=>(identity?e.exerciseId===identity.id:norm(e.name)===norm(name))&&e.sets.some(loggedSet));
   return `<div class="detail-lift"><div class="row"><div><strong>${esc(fmtDate(s.date))}</strong><div class="muted">${esc(s.name||'Workout')}</div></div><button class="detail-link" onclick="openWorkoutDetail(decodeURIComponent(${queryArg(s.id)}),decodeURIComponent(${queryArg(name)}))">Workout ›</button></div>${lifts.map(e=>setTable(e,s.unit||'kg')).join('')}</div>`;
  });
- showV3Sheet(name,`<p class="sheet-info">${sessions.length} past workout${sessions.length===1?'':'s'} with this exercise.</p>${rows.join('')||'<div class="empty">No previous performances yet.</div>'}`,backId?()=>openWorkoutDetail(backId):null);
+ showV3Sheet(identity?.name||name,`<p class="sheet-info">${sessions.length} logged workout${sessions.length===1?'':'s'} with this exercise.</p>${rows.join('')||'<div class="empty">No previous performances yet.</div>'}`,backId?()=>openWorkoutDetail(backId):null);
 }
 /* Reordering uses whole objects, preserving sets, completion flags and setup. */
 let orderState=null;
@@ -448,7 +495,7 @@ function drawOrder(){
  const st=orderState;if(!st)return;
  $('orderList').innerHTML=st.items.map((item,i)=>{
   const name=orderItemName(item),sets=typeof item==='object'?item.sets:null;
-  return `<div class="order-item" data-pos="${i}"><button class="drag-handle" type="button" aria-label="Drag ${esc(name)}" title="Drag to move">⠿</button><span class="order-position">${i+1}</span><div class="order-name"><strong>${esc(name)}</strong>${sets?`<small>${sets.length} set${sets.length===1?'':'s'}</small>`:''}</div><div class="order-buttons"><button class="btn" onclick="orderMove(${i},-1)" aria-label="Move ${esc(name)} up" ${i===0?'disabled':''}>↑</button><button class="btn" onclick="orderMove(${i},1)" aria-label="Move ${esc(name)} down" ${i===st.items.length-1?'disabled':''}>↓</button>${st.kind==='program'?`<button class="btn danger" onclick="orderRemove(${i})" aria-label="Remove ${esc(name)}">×</button>`:''}</div></div>`;
+  return `<div class="order-item" data-pos="${i}"><button class="drag-handle" type="button" aria-label="Drag ${esc(name)}" title="Drag to move">⠿</button><span class="order-position">${i+1}</span><div class="order-name">${st.kind==='program'?`<button class="order-name-button" onclick="renameProgramExercise(${i})" aria-label="Rename ${esc(name)}">${esc(name)} ✎</button>`:`<strong>${esc(name)}</strong>`}${sets?`<small>${sets.length} set${sets.length===1?'':'s'}</small>`:''}</div><div class="order-buttons"><button class="btn" onclick="orderMove(${i},-1)" aria-label="Move ${esc(name)} up" ${i===0?'disabled':''}>↑</button><button class="btn" onclick="orderMove(${i},1)" aria-label="Move ${esc(name)} down" ${i===st.items.length-1?'disabled':''}>↓</button>${st.kind==='program'?`<button class="btn danger" onclick="orderRemove(${i})" aria-label="Remove ${esc(name)}">×</button>`:''}</div></div>`;
  }).join('')||'<div class="empty">Add an exercise below.</div>';
  installOrderDrag();
 }
@@ -490,12 +537,12 @@ function installOrderDrag(){
 }
 function orderSheet(st){
  const isProgram=st.kind==='program';
- showV3Sheet(isProgram?(st.index==null?'New program':'Edit program'):'Exercise order',`
- ${isProgram?`<div class="field order-name-input"><label for="orderProgramName">Program name</label><input id="orderProgramName" value="${esc(st.name)}" placeholder="e.g. Upper Body"></div>`:''}
- <p class="sheet-info">Drag the handles or use the arrows to arrange the exercises.${isProgram?'':' Logged sets stay with each exercise.'}</p><div id="orderList" class="order-list"></div>
+ showV3Sheet(isProgram?(st.index==null?'New training day':'Edit training day'):'Exercise order',`
+ ${isProgram?`<div class="field order-name-input"><label for="orderProgramName">Training day name</label><input id="orderProgramName" value="${esc(st.name)}" placeholder="e.g. Upper Body"></div>`:''}
+ <p class="sheet-info">Drag the handles or use the arrows to arrange the exercises.${isProgram?' Tap an exercise name to rename it everywhere.':' Logged sets stay with each exercise.'}</p><div id="orderList" class="order-list"></div>
  ${isProgram?`<div class="add-program-row"><input id="orderAdd" placeholder="Add exercise name" list="programExerciseNames" onkeydown="if(event.key==='Enter'){event.preventDefault();orderAdd();}"><datalist id="programExerciseNames">${[...new Set([...library,...data.templates.flatMap(t=>t.exercises),...data.sessions.flatMap(s=>s.exercises.map(e=>e.name))])].sort().map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist><button class="btn" onclick="orderAdd()">＋ Add</button></div>`:''}
  ${st.kind==='draft'&&st.match!==-1?`<label style="display:flex;align-items:center;gap:9px;margin:15px 0;color:var(--dim2);font-size:13px"><input type="checkbox" id="orderSaveTemplate"> Also save this order to ${esc(data.templates[st.match].name)}</label>`:''}
- <div class="sheet-footer-sticky"><button class="btn" onclick="cancelOrder()">Cancel</button><button class="btn primary" onclick="commitOrder()">${isProgram?'Save program':'Save order'}</button></div>`);
+ <div class="sheet-footer-sticky"><button class="btn" onclick="cancelOrder()">Cancel</button><button class="btn primary" onclick="commitOrder()">${isProgram?'Save training day':'Save order'}</button></div>`);
  orderState=st;drawOrder();
 }
 function reorderDraft(){
@@ -573,6 +620,381 @@ finish=function(){
  const pending=d.exercises.flatMap(e=>e.sets).filter(s=>!s.done).length;
  if(pending){askStudio({title:'Finish workout?',message:pending+' logged set'+(pending===1?' is':'s are')+' not checked off. Saving will include all sets with reps entered.',confirm:'Save workout'},commit);}else commit();
 };
+
+/* Studio 4: independent autosaved logbook slots and stable exercise identities.
+   All existing session records and the original storage key are retained. */
+const emptyWorkout=()=>({name:'',date:today(),notes:'',exercises:[]});
+const freshSet=()=>({weight:'',reps:'',done:false});
+function validPeriod(v){return /^\d{4}-(0[1-9]|1[0-2])$/.test(String(v||''));}
+function loggedSet(s){return !!(s&&(s.done||String(s.weight??'').trim()!==''||String(s.reps??'').trim()!==''));}
+function hasWorkoutData(s){return !!s&&(s.status==='complete'||(s.notes||'').trim()!==''||String(s.bodyweight??'').trim()!==''||s.exercises.some(e=>e.sets.some(loggedSet)));}
+function validSlot(v){return Number.isInteger(Number(v))&&Number(v)>0&&Number(v)<=999;}
+function allRecords(){return [...data.sessions,...(data.draft?.id&&!data.sessions.some(s=>s.id===data.draft.id)?[data.draft]:[])];}
+function findCatalog(value){
+ const q=norm(value);if(!q)return null;
+ return Object.values(data.exerciseCatalog||{}).find(e=>norm(e.name)===q||(e.aliases||[]).some(a=>norm(a)===q))||null;
+}
+function catalogFor(name,id,settings){
+ let c=id&&data.exerciseCatalog[id]||findCatalog(name);
+ if(!c){const key=uid();c={id:key,name:String(name||'Unnamed exercise').trim()||'Unnamed exercise',aliases:[],rest:90,setup:'',sets:3};data.exerciseCatalog[key]=c;}
+ if(settings){if(settings.rest!=null&&Number.isFinite(Number(settings.rest)))c.rest=Number(settings.rest);if(settings.setup!=null)c.setup=String(settings.setup);if(Array.isArray(settings.sets)&&settings.sets.length)c.sets=Math.max(1,Math.min(20,settings.sets.length));}
+ return c;
+}
+function canonicalizeExercise(e,learn=false){
+ if(!Array.isArray(e.sets))e.sets=[];
+ const c=catalogFor(e.name,e.exerciseId,learn?e:null);
+ if(norm(e.name)!==norm(c.name)&&!c.aliases.some(a=>norm(a)===norm(e.name)))c.aliases.push(String(e.name||''));
+ e.exerciseId=c.id;e.name=c.name;
+ if(!e.id)e.id=uid();
+ return e;
+}
+function canonicalTemplate(t){t.exercises=t.exercises.map(n=>catalogFor(typeof n==='string'?n:n.name).name);}
+function defaultPlan(){return data.plans.find(p=>p.id===data.logbook.planId)||data.plans[0];}
+function planDays(planId=defaultPlan()?.id){return data.templates.map((t,i)=>({t,i})).filter(x=>x.t.planId===planId);}
+function templateForSession(s){
+ if(s.templateId)return data.templates.find(t=>t.id===s.templateId)||null;
+ const base=norm(s.name).replace(/\s*[·–-]\s*week\s+\d+$/,'');
+ return data.templates.find(t=>norm(t.name)===base)||null;
+}
+function slotSessions(templateId,period){return data.sessions.filter(s=>s.templateId===templateId&&s.period===period);}
+function freeSlot(templateId,period,start=1){const used=new Set(slotSessions(templateId,period).map(s=>Number(s.sessionNumber)));let n=Math.max(1,Number(start)||1);while(used.has(n))n++;return n;}
+let initializedData=null;
+function initializeLogbook(){
+ if(initializedData===data)return;
+ const prior=Number(data.logbookVersion||0);
+ data.exerciseCatalog=data.exerciseCatalog&&typeof data.exerciseCatalog==='object'&&!Array.isArray(data.exerciseCatalog)?data.exerciseCatalog:{};
+ // Existing IDs and aliases always win; previous data is never discarded.
+ for(const [id,c] of Object.entries(data.exerciseCatalog)){if(!c||typeof c!=='object'||!c.name){delete data.exerciseCatalog[id];continue;}c.id=id;c.aliases=Array.isArray(c.aliases)?c.aliases:[];}
+ data.plans=Array.isArray(data.plans)&&data.plans.length?data.plans:[{id:'plan-main',name:'My training plan',sessionsPerMonth:4}];
+ for(const p of data.plans){p.id=p.id||uid();p.sessionsPerMonth=Math.max(1,Math.min(12,Number(p.sessionsPerMonth)||4));}
+ data.logbook=data.logbook&&typeof data.logbook==='object'?data.logbook:{};
+ if(!data.plans.some(p=>p.id===data.logbook.planId))data.logbook.planId=data.plans[0].id;
+ if(!validPeriod(data.logbook.period))data.logbook.period=today().slice(0,7);
+ if(!validSlot(data.logbook.sessionNumber))data.logbook.sessionNumber=1;
+ data.templates.forEach(t=>{t.id=t.id||uid();t.planId=data.plans.some(p=>p.id===t.planId)?t.planId:data.plans[0].id;t.exercises=Array.isArray(t.exercises)?t.exercises:[];});
+ // Migrate historical exercise identities in chronological order so defaults are based on latest records.
+ const chronological=data.sessions.map((s,i)=>({s,i})).sort((a,b)=>String(a.s.date||'').localeCompare(String(b.s.date||''))||a.i-b.i).map(x=>x.s);
+ const ids=new Set();
+ for(const s of chronological){if(!s.id||ids.has(String(s.id)))s.id=uid();s.id=String(s.id);ids.add(s.id);if(!s.status)s.status='complete';s.unit=s.unit==='lb'?'lb':'kg';s.exercises=Array.isArray(s.exercises)?s.exercises:[];s.exercises.forEach(e=>canonicalizeExercise(e,prior<4));}
+ data.templates.forEach(canonicalTemplate);
+ // Map prior completed workouts to their training day and monthly slot; explicit imported Week N wins where available.
+ const groups=new Map();
+ for(const s of chronological){
+  if(!validPeriod(s.period))s.period=String(s.date||today()).slice(0,7);
+  const t=templateForSession(s);if(t){s.templateId=t.id;s.planId=t.planId;const key=t.id+'|'+s.period;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(s);}
+ }
+ for(const arr of groups.values()){
+  const used=new Set();
+  for(const s of arr){if(validSlot(s.sessionNumber)&&!used.has(Number(s.sessionNumber))){s.sessionNumber=Number(s.sessionNumber);used.add(s.sessionNumber);}else delete s.sessionNumber;}
+  for(const s of arr){if(s.sessionNumber)continue;const explicit=String(s.name||'').match(/\bWeek\s+(\d+)$/i);let n=explicit&&validSlot(explicit[1])&&!used.has(+explicit[1])?+explicit[1]:1;while(used.has(n))n++;s.sessionNumber=n;used.add(n);}
+ }
+ const oldDraft=data.draft;
+ let active=data.sessions.find(s=>String(s.id)===String(data.activeWorkoutId||oldDraft?.id||''));
+ if(!active&&oldDraft&&(oldDraft.exercises?.length||oldDraft.name||oldDraft.notes)){
+  active=oldDraft;active.id=uid();active.status='open';active.unit=data.unit==='lb'?'lb':'kg';active.period=validPeriod(active.period)?active.period:String(active.date||today()).slice(0,7);active.exercises=active.exercises||[];active.exercises.forEach(e=>canonicalizeExercise(e,prior<4));
+  const t=templateForSession(active);if(t){active.templateId=t.id;active.planId=t.planId;active.sessionNumber=freeSlot(t.id,active.period);}
+  data.sessions.push(active);
+ }
+ data.draft=active||emptyWorkout();data.activeWorkoutId=active?.id||null;
+ if(active?.templateId){const t=data.templates.find(t=>t.id===active.templateId);if(t){data.logbook.planId=t.planId;data.logbook.templateId=t.id;data.logbook.period=active.period;data.logbook.sessionNumber=active.sessionNumber||1;}}
+ data.logbookVersion=4;initializedData=data;
+}
+const preV4Raw=(()=>{try{return localStorage.getItem(KEY);}catch{return null;}})();
+initializeLogbook();
+// Local recovery copy, never sent to GitHub or the cloud.
+if(preV4Raw){try{const parsed=JSON.parse(preV4Raw);if(!parsed.logbookVersion&&!localStorage.getItem(KEY+'-pre-v4'))localStorage.setItem(KEY+'-pre-v4',preV4Raw);}catch{}}
+function syncActive(){
+ initializeLogbook();
+ let s=data.draft;
+ if(!s||(!s.id&&!s.name&&!s.notes&&!s.exercises?.length))return;
+ if(!s.id){s.id=uid();s.status='open';s.unit=data.unit;s.period=validPeriod(s.period)?s.period:String(s.date||today()).slice(0,7);}
+ s.exercises.forEach(e=>canonicalizeExercise(e));
+ const i=data.sessions.findIndex(x=>String(x.id)===String(s.id));
+ if(i<0)data.sessions.push(s);else if(data.sessions[i]!==s)data.sessions[i]=s;
+ data.activeWorkoutId=s.id;
+}
+save=function(){
+ syncActive();
+ try{localStorage.setItem(KEY,JSON.stringify(data));$('draftState').textContent='Saved automatically';return true;}
+ catch(e){$('draftState').textContent='Backup required';toast('Storage blocked — export a backup');return false;}
+};
+const v4ImportBase=acceptImport;
+acceptImport=function(obj){
+ let incoming=v4ImportBase(obj);
+ if(Array.isArray(obj?.sessions))incoming={...obj,...incoming,draft:obj.draft&&Array.isArray(obj.draft.exercises)?obj.draft:emptyWorkout()};
+ return incoming;
+};
+function currentPlanName(){return defaultPlan()?.name||'Training plan';}
+function periodDefaultDate(period,n){
+ if(period===today().slice(0,7))return today();
+ const d=new Date(period+'-01T12:00:00'),last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();return period+'-'+String(Math.min(last,1+(Math.max(1,n)-1)*7)).padStart(2,'0');
+}
+function activeWorkout(){return data.draft?.id?data.draft:null;}
+function selectExisting(s,show=true){
+ if(!s)return;syncActive();data.draft=s;data.activeWorkoutId=s.id;
+ const t=data.templates.find(t=>t.id===s.templateId);
+ if(t){data.logbook.planId=t.planId;data.logbook.templateId=t.id;data.logbook.period=s.period;data.logbook.sessionNumber=s.sessionNumber||1;}
+ else if(validPeriod(s.period))data.logbook.period=s.period;
+ timerStop();save();if(show)go('train');
+}
+function priorFor(e,unit,excludeId=true){
+ const c=typeof e==='string'?findCatalog(e):data.exerciseCatalog[e.exerciseId]||findCatalog(e.name),name=typeof e==='string'?e:e.name;
+ const active=activeWorkout();
+ for(const s of v3Sort()){
+  if(excludeId&&active&&String(s.id)===String(active.id))continue;
+  if(excludeId&&active?.date&&(String(s.date)>String(active.date)||(String(s.date)===String(active.date)&&data.sessions.indexOf(s)>data.sessions.indexOf(active))))continue;
+  if(unit&&(s.unit||'kg')!==unit)continue;
+  const ex=s.exercises.find(x=>(c?x.exerciseId===c.id:norm(x.name)===norm(name))&&x.sets.some(z=>z.done||Number(z.reps)>0));
+  if(ex)return {session:s,exercise:ex};
+ }
+ return null;
+}
+v3Last=function(name,unit){return priorFor(name,unit);};
+lastExercise=function(name){return priorFor(name,activeWorkout()?.unit||data.unit)?.exercise||null;};
+mkEx=function(name,period=null){
+ const c=catalogFor(name);
+ const prev=priorFor(c.name,null,false)?.exercise;
+ const target=Math.max(1,Math.min(20,Number(c.sets)||prev?.sets?.length||3));
+ return {id:uid(),exerciseId:c.id,name:c.name,rest:Number(c.rest??90),setup:String(c.setup??''),sets:Array.from({length:target},freshSet)};
+};
+function openLogSlot(templateId,period,n){
+ const t=data.templates.find(x=>x.id===templateId);if(!t||!validPeriod(period)||!validSlot(n))return;
+ n=Number(n);syncActive();
+ let s=slotSessions(t.id,period).find(w=>Number(w.sessionNumber)===n);
+ if(!s){s={id:uid(),templateId:t.id,planId:t.planId,period,sessionNumber:n,name:t.name,date:periodDefaultDate(period,n),unit:data.unit,notes:'',status:'open',exercises:t.exercises.map(x=>mkEx(x,period))};data.sessions.push(s);}
+ selectExisting(s);
+}
+function suggestedSession(t,period){
+ const list=slotSessions(t.id,period);
+ const open=list.filter(x=>x.status!=='complete').sort((a,b)=>Number(b.sessionNumber)-Number(a.sessionNumber))[0];if(open)return Number(open.sessionNumber);
+ return freeSlot(t.id,period);
+}
+startTemplate=function(i){
+ const t=data.templates[i];if(!t)return;
+ const period=validPeriod(data.logbook.period)?data.logbook.period:today().slice(0,7);
+ // The Home and Plan shortcuts open the next or unfinished slot, never replace another workout.
+ const current=activeWorkout(),n=current?.templateId===t.id&&current.period===period&&current.status!=='complete'?current.sessionNumber:suggestedSession(t,period);
+ openLogSlot(t.id,period,n);
+};
+function changeDay(id){if(!id)return;openLogSlot(id,data.logbook.period,data.logbook.sessionNumber||1);}
+function changeLogMonth(delta){
+ const d=new Date(data.logbook.period+'-01T12:00:00');d.setMonth(d.getMonth()+delta);
+ setLogMonth(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'));
+}
+function setLogMonth(period){
+ if(!validPeriod(period))return;
+ data.logbook.period=period;
+ const day=planDays().find(x=>x.t.id===data.logbook.templateId)?.t||planDays()[0]?.t;
+ if(day)openLogSlot(day.id,period,data.logbook.sessionNumber||1);else {save();render();}
+}
+function pickLogSession(n){
+ const t=planDays().find(x=>x.t.id===data.logbook.templateId)?.t||planDays()[0]?.t;
+ if(t)openLogSlot(t.id,data.logbook.period,n);
+}
+function switchPlan(id){
+ if(!data.plans.some(x=>x.id===id))return;
+ syncActive();data.draft=emptyWorkout();data.activeWorkoutId=null;data.logbook.planId=id;data.logbook.templateId=planDays(id)[0]?.t.id||null;data.logbook.sessionNumber=1;
+ // Preserve the previous workout even when the plan has no training days.
+ if(document.getElementById('train')&&!$('train').classList.contains('hide')&&data.logbook.templateId)openLogSlot(data.logbook.templateId,data.logbook.period,1);
+ else {save();render();}
+}
+function createPlan(){
+ askStudio({title:'New training plan',message:'Your other plans and workouts stay saved.',confirm:'Create plan',fields:[{key:'name',label:'Plan name',value:''},{key:'count',label:'Sessions per training day each month',type:'number',value:'4'}]},v=>{
+  const name=v.name.trim(),count=Number(v.count);if(!name||!Number.isInteger(count)||count<1||count>12){toast('Enter a plan name and 1–12 sessions');return false;}
+  const p={id:uid(),name,sessionsPerMonth:count};syncActive();data.draft=emptyWorkout();data.activeWorkoutId=null;data.plans.push(p);data.logbook.planId=p.id;data.logbook.templateId=null;data.logbook.sessionNumber=1;save();go('programs');toast('Plan created. Add a training day.');});
+}
+function editPlan(){
+ const p=defaultPlan();if(!p)return;
+ askStudio({title:'Edit training plan',confirm:'Save plan',fields:[{key:'name',label:'Plan name',value:p.name},{key:'count',label:'Sessions per training day each month',type:'number',value:p.sessionsPerMonth}]},v=>{
+  const n=Number(v.count);if(!v.name.trim()||!Number.isInteger(n)||n<1||n>12){toast('Enter a name and 1–12 sessions');return false;}p.name=v.name.trim();p.sessionsPerMonth=n;save();render();
+ });
+}
+function newLogWorkout(){
+ const current=activeWorkout(),t=current&&data.templates.find(t=>t.id===current.templateId)||planDays().find(x=>x.t.id===data.logbook.templateId)?.t||planDays()[0]?.t;
+ if(t){const existing=slotSessions(t.id,data.logbook.period);const n=Math.max(defaultPlan().sessionsPerMonth,...existing.map(x=>Number(x.sessionNumber)||0))+1;openLogSlot(t.id,data.logbook.period,n);return;}
+ askStudio({title:'New workout',confirm:'Create workout',fields:[{key:'name',label:'Workout name',value:'Workout'}]},v=>{if(!v.name.trim())return false;const s={id:uid(),name:v.name.trim(),date:today(),period:today().slice(0,7),notes:'',status:'open',unit:data.unit,exercises:[]};data.sessions.push(s);selectExisting(s);});
+}
+function openTraining(){
+ if(activeWorkout()){go('train');return;}
+ const days=planDays();if(days.length){startTemplate(days[0].i);return;}go('programs');
+}
+function editHistoryWorkout(id){const s=v3Session(id);if(!s)return;closeV3Sheet();selectExisting(s);}
+repeatSession=function(id){
+ const s=v3Session(id);if(!s)return;
+ const period=today().slice(0,7),t=data.templates.find(t=>t.id===s.templateId);
+ const copy={id:uid(),name:s.name,date:today(),period,notes:'',status:'open',unit:data.unit,exercises:s.exercises.map(e=>({...clone(e),id:uid(),sets:e.sets.map(()=>freshSet())}))};
+ if(t){copy.templateId=t.id;copy.planId=t.planId;copy.sessionNumber=freeSlot(t.id,period);}
+ data.sessions.push(copy);selectExisting(copy);toast('New workout created. Previous entries are intact.');
+};
+finish=function(){
+ const s=activeWorkout();if(!s||!s.exercises.some(e=>e.sets.some(z=>Number(z.reps)>0)))return toast('Enter reps before marking complete');
+ s.status='complete';if(!s.name.trim())s.name='Workout';timerStop();if(save()){render();toast('Workout marked complete. You can still edit it.');}
+};
+function deleteWorkout(id){
+ const s=v3Session(id);if(!s)return;askStudio({title:'Delete this workout?',message:'Only '+(s.name||'this workout')+' on '+fmtDate(s.date)+' will be removed. Other sessions and the training day stay intact.',confirm:'Delete workout',danger:true},()=>{
+  if(String(data.activeWorkoutId)===String(id)){data.draft=emptyWorkout();data.activeWorkoutId=null;timerStop();}
+  data.sessions=data.sessions.filter(x=>String(x.id)!==String(id));save();go('history');toast('Workout deleted');
+ });
+}
+deleteSession=deleteWorkout;
+clearDraft=function(){if(activeWorkout())deleteWorkout(data.draft.id);else toast('No workout selected');};
+updateDraft=function(k,v){if(!activeWorkout())return;data.draft[k]=v;save();};
+erase=function(){
+ askStudio({title:'Delete all workouts and plans?',message:'Export a backup before resetting. This deletes your current training log and templates.',confirm:'Delete all data',danger:true},()=>{
+  data={sessions:[],draft:emptyWorkout(),templates:clone(starter),unit:'kg'};initializeLogbook();save();go('home');toast('Data reset');
+ });
+};
+/* Rename globally by identity, preserving every historical set; alias search covers former names. */
+function renameIdentity(id,newName){
+ const c=data.exerciseCatalog[id];if(!c)return false;const name=newName.trim();if(!name)return false;
+ const collision=findCatalog(name);if(collision&&collision.id!==id)return false;
+ const old=c.name;if(old!==name){c.aliases=[...new Set([...c.aliases,old])].filter(a=>norm(a)!==norm(name));c.name=name;}
+ for(const s of allRecords())for(const e of s.exercises)if(e.exerciseId===id)e.name=name;
+ for(const t of data.templates)t.exercises=t.exercises.map(n=>findCatalog(n)?.id===id||norm(n)===norm(old)?name:n);
+ return true;
+}
+function editIdentity(id,exercise=null){
+ const c=data.exerciseCatalog[id];if(!c)return;
+ askStudio({title:'Edit exercise',message:'Renaming updates the exercise everywhere. Past sets, history, and records remain linked to it.',confirm:'Save exercise',fields:[{key:'name',label:'Exercise name',value:c.name},{key:'rest',label:'Rest time (seconds)',type:'number',value:exercise?.rest??c.rest??90},{key:'setup',label:'Machine / seat / setup notes',value:exercise?.setup??c.setup??''},{key:'sets',label:'Default sets in new workouts',type:'number',value:c.sets||3}]},v=>{
+  const name=v.name.trim(),rest=Number(v.rest),sets=Number(v.sets);
+  if(!name||!Number.isFinite(rest)||rest<0||rest>3600||!Number.isInteger(sets)||sets<1||sets>20){toast('Enter a valid name, rest time, and 1–20 sets');return false;}
+  if(!renameIdentity(id,name)){toast('This exercise name already exists. Use Link history in the exercise library.');return false;}
+  c.rest=rest;c.setup=v.setup.trim();c.sets=sets;if(exercise){exercise.rest=rest;exercise.setup=c.setup;}
+  save();render();toast('Exercise updated — past data preserved');
+  if($('v3Sheet').classList.contains('open'))openLibrary();
+ });
+}
+renameEx=function(i){const e=data.draft.exercises[i];if(e){canonicalizeExercise(e);editIdentity(e.exerciseId,e);}};
+function linkIdentity(sourceId,targetId){
+ const source=data.exerciseCatalog[sourceId],target=data.exerciseCatalog[targetId];if(!source||!target||sourceId===targetId)return false;
+ const oldNames=[source.name,...(source.aliases||[])].map(norm);
+ for(const s of allRecords())for(const e of s.exercises)if(e.exerciseId===sourceId){e.exerciseId=targetId;e.name=target.name;}
+ for(const t of data.templates)t.exercises=t.exercises.map(n=>oldNames.includes(norm(n))?target.name:n);
+ target.aliases=[...new Set([...(target.aliases||[]),source.name,...(source.aliases||[])])].filter(a=>norm(a)!==norm(target.name));
+ delete data.exerciseCatalog[sourceId];return true;
+}
+function linkLibrary(id){
+ const target=data.exerciseCatalog[id];if(!target)return;
+ const candidates=Object.values(data.exerciseCatalog).filter(c=>c.id!==id).sort((a,b)=>a.name.localeCompare(b.name));
+ showV3Sheet('Link exercise history',`<p class="sheet-info">Choose the old exercise name that represents the same movement as <strong>${esc(target.name)}</strong>. All its logged sets will be retained.</p><div class="field"><label for="mergeSource">Old exercise name</label><select id="mergeSource"><option value="">Choose an exercise</option>${candidates.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select></div><button class="btn primary full" onclick="confirmLink(decodeURIComponent(${queryArg(id)}))">Link history</button>`,openLibrary);
+}
+function confirmLink(id){
+ const sourceId=$('mergeSource').value,source=data.exerciseCatalog[sourceId],target=data.exerciseCatalog[id];if(!source||!target)return toast('Choose an exercise');
+ askStudio({title:'Link these exercises?',message:source.name+' and '+target.name+' will share one history under '+target.name+'. No logged set is deleted. Do this only if they are the same movement.',confirm:'Link history'},()=>{linkIdentity(sourceId,id);save();render();openLibrary();toast('Histories linked');});
+}
+function libraryItems(q=''){
+ const term=norm(q);return Object.values(data.exerciseCatalog).filter(c=>[c.name,...(c.aliases||[])].some(n=>norm(n).includes(term))).sort((a,b)=>a.name.localeCompare(b.name));
+}
+function drawLibrary(){const q=$('exerciseLibrarySearch')?.value||'';const rows=libraryItems(q);$('exerciseLibraryList').innerHTML=rows.map(c=>{
+ const count=v3Sort().filter(s=>s.exercises.some(e=>e.exerciseId===c.id&&e.sets.some(loggedSet))).length;
+ return `<div class="detail-lift"><h3>${esc(c.name)}</h3><p class="muted" style="margin:4px 0 9px">${count} logged workout${count===1?'':'s'}${c.aliases?.length?' · Formerly '+esc(c.aliases.join(', ')):''}</p><div class="actions"><button class="btn small" onclick="openExerciseHistory(decodeURIComponent(${queryArg(c.name)}))">History</button><button class="btn small" onclick="editIdentity(decodeURIComponent(${queryArg(c.id)}))">Rename / setup</button><button class="btn small" onclick="linkLibrary(decodeURIComponent(${queryArg(c.id)}))">Link old name</button></div></div>`;
+ }).join('')||'<div class="empty">No matching exercises.</div>';}
+function openLibrary(){showV3Sheet('Exercise library',`<p class="sheet-info">One exercise, one permanent history across all training days and plans.</p><input id="exerciseLibrarySearch" type="search" placeholder="Search exercise or old name" oninput="drawLibrary()" aria-label="Search exercise library"><div id="exerciseLibraryList"></div>`);drawLibrary();}
+chooseExercise=function(name){
+ const c=catalogFor(name);if(!activeWorkout()){toast('Choose a workout first');return;}data.draft.exercises.push(mkEx(c.name));save();renderExercises();closeExerciseSheet();toast(c.name+' added');
+};
+prefillLast=function(i){
+ const e=data.draft.exercises[i],prev=priorFor(e,data.draft.unit);
+ if(!prev)return toast('No prior weights in '+data.draft.unit);
+ let n=0;for(let j=0;j<e.sets.length;j++){if(!loggedSet(e.sets[j])&&prev.exercise.sets[j]?.weight!=null&&String(prev.exercise.sets[j].weight)!==''){e.sets[j].weight=prev.exercise.sets[j].weight;n++;}}
+ save();renderExercises();toast(n?n+' previous weight'+(n===1?'':'s')+' copied; reps unchanged':'No empty sets to fill');
+};
+function v4Pr(e){
+ const max=v3Sort().filter(x=>x.id!==data.draft.id&&(x.unit||'kg')===data.draft.unit&&String(x.date)<=String(data.draft.date)).flatMap(x=>x.exercises.filter(y=>y.exerciseId===e.exerciseId).map(y=>Number(y.sets?.[0]?.weight||0)*Number(y.sets?.[0]?.reps||0)));
+ return Math.max(0,...max);
+}
+/* Program editing: original ordering sheet, plus plan ownership and stable template IDs. */
+function renameProgramExercise(i){
+ const st=orderState;if(!st||st.kind!=='program')return;
+ const c=catalogFor(st.items[i]);
+ askStudio({title:'Rename exercise',message:'The exercise keeps the same identity and all old workouts. This also updates other training days that use it.',confirm:'Rename everywhere',fields:[{key:'name',label:'Exercise name',value:c.name}]},v=>{
+  const name=v.name.trim(),old=c.name;if(!renameIdentity(c.id,name)){toast('Choose a unique name, or link histories in Exercise library.');return false;}
+  st.items=st.items.map(n=>norm(n)===norm(old)||findCatalog(n)?.id===c.id?c.name:n);save();render();drawOrder();toast('Renamed — history preserved');
+ });
+}
+const v4CommitBase=commitOrder;
+commitOrder=function(){
+ const st=orderState;if(!st)return;
+ if(st.kind==='program'){
+  const name=$('orderProgramName').value.trim();if(!name||!st.items.length)return toast('Add a name and at least one exercise');
+  const exercises=st.items.map(n=>catalogFor(n).name);
+  if(st.index==null){data.templates.push({id:uid(),planId:defaultPlan().id,name,exercises});}
+  else{const t=data.templates[st.index];t.name=name;t.exercises=exercises;}
+  save();closeV3Sheet();render();toast('Training day saved');return;
+ }
+ v4CommitBase();
+};
+reorderDraft=function(){
+ if(!activeWorkout()||data.draft.exercises.length<2)return toast('Add at least two exercises to reorder');
+ const t=data.templates.findIndex(x=>x.id===data.draft.templateId),names=data.draft.exercises.map(e=>e.name).sort().join('\u0000');
+ const match=t>=0&&[...data.templates[t].exercises].sort().join('\u0000')===names?t:-1;
+ orderSheet({kind:'draft',items:[...data.draft.exercises],match});
+};
+function renderSelectors(){
+ const p=defaultPlan(),d=activeWorkout(),days=planDays(),t=days.find(x=>x.t.id===data.logbook.templateId)?.t;
+ const opts=data.plans.map(x=>`<option value="${esc(x.id)}" ${x.id===p.id?'selected':''}>${esc(x.name)}</option>`).join('');
+ $('trainPlan').innerHTML=opts;$('programPlan').innerHTML=opts;
+ $('logMonth').textContent=monthText(data.logbook.period);
+ $('trainingDays').innerHTML=days.map(({t:x})=>`<button class="day-tab ${d?.templateId===x.id?'active':''}" onclick="changeDay(decodeURIComponent(${queryArg(x.id)}))">${esc(x.name)}</button>`).join('')||'<button class="day-tab" onclick="go(\'programs\')">＋ Add training day</button>';
+ const slots=t?slotSessions(t.id,data.logbook.period):[];
+ const max=Math.max(p.sessionsPerMonth||4,...slots.map(x=>Number(x.sessionNumber)||0),Number(data.logbook.sessionNumber)||1);
+ const extra=Math.min(max,99);
+ $('sessionTabs').innerHTML=Array.from({length:extra},(_,i)=>i+1).map(n=>{
+  const saved=slots.find(s=>Number(s.sessionNumber)===n),active=d?.templateId===t?.id&&d?.period===data.logbook.period&&d?.sessionNumber===n;
+  return `<button class="session-tab ${active?'active':''} ${saved?.status==='complete'?'completed':saved&&hasWorkoutData(saved)?'logged':''}" aria-label="Session ${n}${saved?.status==='complete'?', complete':saved&&hasWorkoutData(saved)?', logged':''}" onclick="pickLogSession(${n})"><span>${n}</span>${saved?.status==='complete'?'<small>✓</small>':saved&&hasWorkoutData(saved)?'<small>•</small>':''}</button>`;
+ }).join('')+`<button class="session-tab add-slot" onclick="newLogWorkout()" aria-label="New session">＋</button>`;
+ $('slotLabel').textContent=d?.templateId?currentPlanName()+' · Session '+(d.sessionNumber||1):d?'Standalone workout':'Select a training day';
+ $('finishTop').textContent=d?.status==='complete'?'Completed ✓':'Mark complete';$('finishTop').disabled=!d||d.status==='complete'||!d.exercises.length;
+ $('finishBottom').textContent=d?.status==='complete'?'Completed ✓':'Mark complete';$('finishBottom').disabled=!d||d.status==='complete';
+ $('wBodyweight').value=d?.bodyweight??'';
+ $('trainBody').classList.toggle('hide',!d);
+ $('noWorkout').classList.toggle('hide',!!d);
+}
+renderExercises=function(){
+ const d=activeWorkout();
+ if(!d){$('exercises').innerHTML='';return;}
+ $('exercises').innerHTML=d.exercises.map((e,i)=>{
+ const prev=priorFor(e),priorSame=priorFor(e,d.unit),best=e.sets[0],isPR=Number(best?.weight||0)*Number(best?.reps||0)>0&&Number(best?.weight||0)*Number(best?.reps||0)>=v4Pr(e);
+ return `<article class="workout"><div class="workout-header"><div class="workout-index">${i+1}</div><div class="name-block"><h3>${esc(e.name)}${isPR?' <span class="pr-tag">PR</span>':''}</h3><div class="muted">${esc(e.setup||'')}${e.setup?' · ':''}${Number(e.rest??90)}s rest</div></div><div class="actions"><button class="btn small" onclick="renameEx(${i})" aria-label="Edit ${esc(e.name)}">Edit</button><button class="btn small danger" onclick="removeExercise(${i})" aria-label="Remove ${esc(e.name)}">×</button></div></div>
+ ${prev?`<button class="last-performance" onclick="openExerciseHistory(decodeURIComponent(${queryArg(e.name)}))"><span><small>PREVIOUS · ${esc(fmtDate(prev.session.date))}</small>${esc(prev.session.name||'Workout')} · ${esc(prev.session.unit||'kg')}</span><strong>Full history ›</strong></button>`:'<div class="muted" style="padding:4px 6px">No previous performance</div>'}
+ <div class="setgrid v4-setgrid head"><span>SET</span><span>PREVIOUS</span><span>${esc(d.unit.toUpperCase())}</span><span>REPS</span><span>DONE</span><span></span></div>
+ ${e.sets.map((s,j)=>`<div class="setgrid v4-setgrid ${s.done?'complete':''}"><span class="set-idx">${j+1}</span><button class="previous-set" onclick="openExerciseHistory(decodeURIComponent(${queryArg(e.name)}))" aria-label="Previous results">${prev?.exercise.sets[j]&&loggedSet(prev.exercise.sets[j])?esc(setText(prev.exercise.sets[j])):'—'}</button><input type="number" min="0" step="any" inputmode="decimal" aria-label="Weight in ${esc(d.unit)} for set ${j+1}" value="${esc(s.weight)}" oninput="editSet(${i},${j},'weight',this.value)"><input type="number" min="0" step="any" inputmode="decimal" aria-label="Reps for set ${j+1}" value="${esc(s.reps)}" oninput="editSet(${i},${j},'reps',this.value)"><input type="checkbox" class="done" aria-label="Complete set ${j+1}" ${s.done?'checked':''} onchange="completeSet(${i},${j},this.checked)"><button class="btn danger" aria-label="Remove set ${j+1}" onclick="removeSet(${i},${j})">×</button></div>`).join('')}
+ <div class="workout-footer"><button class="btn small" onclick="addSet(${i})">＋ Set</button>${priorSame?`<button class="btn small" onclick="prefillLast(${i})">↺ Last weights</button>`:''}<button class="btn small" onclick="timerStart(${Number(e.rest??90)})">◷ Rest</button></div></article>`;
+ }).join('')||'<div class="card empty">Add exercises to this workout.</div>';
+ updateSetProgress();$('reorderButton').disabled=d.exercises.length<2;$('finishTop').disabled=d.status==='complete'||!d.exercises.length;
+};
+const v4RenderBase=render;
+render=function(){
+ initializeLogbook();v4RenderBase();
+ const d=activeWorkout(),days=planDays(),n=v3Sort().length;
+ $('homeTitle').textContent=d?'Training log':'Ready to train?';
+ $('homeSubtitle').textContent=d?(d.name||'Workout')+(d.sessionNumber?' · Session '+d.sessionNumber:'')+(d.status==='complete'?' · Completed':' · Auto-saved'):'Choose your training day. Entries save automatically.';
+ $('homeTrain').textContent=d?'Open log →':'Open workout →';$('homeTrain').onclick=openTraining;
+ $('quickPlanLabel').textContent=currentPlanName();$('mSessions').textContent=fmt(n);
+ $('templateButtons').innerHTML=days.map(({t,i})=>`<button class="template-tile" onclick="startTemplate(${i})"><span class="template-name">${esc(t.name)}</span><span class="template-meta">${t.exercises.length} exercises · Session ${suggestedSession(t,data.logbook.period)}</span><span class="template-arrow">›</span></button>`).join('')||'<button class="btn full" onclick="go(\'programs\')">＋ Add a training day</button>';
+ $('programList').innerHTML=days.map(({t,i})=>`<div class="program-card"><div class="row"><div><h3>${esc(t.name)}</h3><p class="muted">${t.exercises.length} exercises</p></div><button class="btn small primary" onclick="startTemplate(${i})">Open →</button></div><div class="muted">${esc(t.exercises.join(' · '))}</div><div class="actions"><button class="btn small" onclick="editTemplate(${i})">Edit / reorder</button><button class="btn small" onclick="programHistory(decodeURIComponent(${queryArg(t.name)}))">History</button><button class="btn small danger" onclick="deleteTemplate(${i})">Delete</button></div></div>`).join('')||'<div class="card empty">No training days in this plan. Add one below.</div>';
+ renderSelectors();
+};
+// Account for historical workout units when formatting prior set values and saved sessions.
+changeUnit=function(){data.unit=$('unit').value;save();render();toast('New workouts use '+data.unit+'. Existing workouts keep their original unit.');};
+const v4TimerDraw=timerDraw,v4TimerStart=timerStart,v4TimerStop=timerStop;
+let timerShown=false;
+timerDraw=function(){
+ v4TimerDraw();const bar=$('liveTimerBar');if(!bar)return;
+ bar.classList.toggle('hide',!timerShown);
+ $('liveTimerValue').textContent=$('clock').textContent;
+ $('liveTimerStatus').textContent=timerRunning?'Resting':timerRemaining===0?'Rest complete':'Paused';
+ $('liveTimerPause').textContent=timerRunning?'Pause':'Resume';
+ $('liveTimerPause').disabled=timerRemaining===0;
+};
+timerStart=function(sec){timerShown=true;v4TimerStart(sec);};
+timerStop=function(){timerShown=false;v4TimerStop();};
+const v4RemoveSet=removeSet;
+removeSet=function(i,j){
+ const e=data.draft.exercises[i];if(!e?.sets[j])return;
+ if(loggedSet(e.sets[j]))askStudio({title:'Remove logged set?',message:'This removes only this set from the current workout.',confirm:'Remove set',danger:true},()=>v4RemoveSet(i,j));else v4RemoveSet(i,j);
+};
+save();
 
 render();timerDraw();
 </script></body></html>
