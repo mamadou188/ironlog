@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090b0b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>IRONLOG STUDIO 4.0.3 — Training Logbook</title><style>:root{color-scheme:dark;--bg:#090b0b;--surface:#111616;--panel:#151b1a;--panel2:#1a211f;--line:#27302d;--txt:#f6f8f2;--dim:#88938e;--dim2:#b4beb7;--lime:#d6fc66;--lime-soft:rgba(214,252,102,.10);--danger:#ff888a;--radius:23px;--shadow:0 24px 60px rgba(0,0,0,.18)}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090b0b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>IRONLOG STUDIO 4.0.4 — Training Logbook</title><style>:root{color-scheme:dark;--bg:#090b0b;--surface:#111616;--panel:#151b1a;--panel2:#1a211f;--line:#27302d;--txt:#f6f8f2;--dim:#88938e;--dim2:#b4beb7;--lime:#d6fc66;--lime-soft:rgba(214,252,102,.10);--danger:#ff888a;--radius:23px;--shadow:0 24px 60px rgba(0,0,0,.18)}
 :root[data-theme=ice]{--lime:#8de5f1;--lime-soft:rgba(141,229,241,.10)}
 :root[data-theme=rose]{--lime:#f9acbd;--lime-soft:rgba(249,172,189,.11)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;color:var(--txt);background:var(--bg);font:15px/1.5 -apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',sans-serif;min-height:100vh;overflow-x:hidden}body:before{content:"";position:fixed;inset:-30vh -30vw auto;min-height:55vh;pointer-events:none;background:radial-gradient(ellipse at 67% 3%,rgba(137,168,104,.075),transparent 55%);z-index:0}button,input,select,textarea{font:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--lime);outline-offset:2px}input,select,textarea{background:#0e1312;color:var(--txt);border:1px solid #34403b;border-radius:13px;padding:13px 14px;min-width:0;width:100%;font-size:16px;transition:border-color .18s,background .18s}input:focus,select:focus,textarea:focus{border-color:var(--lime);background:#111a16;outline:none}input[type=checkbox]{width:auto;accent-color:var(--lime)}input[type=date]{color-scheme:dark}input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}input[type=number]{-moz-appearance:textfield}textarea{resize:vertical}::selection{background:var(--lime);color:#0d100b}
@@ -280,8 +280,19 @@ nav button{min-width:0;overflow-wrap:anywhere}
   .sheet-footer-sticky>.btn,.studio-modal-actions>.btn{flex:1 1 100px}
 }
 
+/* 4.0.4: session organizer, contained at narrow widths. */
+.session-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;min-width:0;max-width:100%}
+.session-heading .slot-mini-label{margin:0}
+.session-heading .btn{font-size:12px;min-height:40px;padding:7px 13px}
+.session-manager-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;padding:11px 10px;margin:7px 0;background:#1b251e;border:1px solid var(--line);border-radius:12px;min-width:0;max-width:100%}
+.session-manager-row>div{min-width:0;overflow-wrap:anywhere}
+.session-manager-row strong{display:block}
+.session-manager-row .muted{display:block;font-size:12px;margin-top:3px}
+.session-manager-row .btn{min-height:44px;max-width:100%}
+.session-manager-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.session-manager-actions>.btn{flex:1 1 120px;min-width:0}
 </style></head><body><header class="site-header">
-  <div class="logo-group"><div class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11M4 5l2-2 3 3-3 3-3-3 1-1m14 14 2-2-3-3-3 3 3 3 1-1M5 4 4 5m15 15 1-1"/></svg></div><div><div class="brand">IRON<b>LOG</b><span>STUDIO 4.0.3</span></div><div class="brand-caption">THE WORK IS THE REWARD</div></div></div>
+  <div class="logo-group"><div class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11M4 5l2-2 3 3-3 3-3-3 1-1m14 14 2-2-3-3-3 3 3 3 1-1M5 4 4 5m15 15 1-1"/></svg></div><div><div class="brand">IRON<b>LOG</b><span>STUDIO 4.0.4</span></div><div class="brand-caption">THE WORK IS THE REWARD</div></div></div>
   <div class="header-right"><span class="top-status"><span class="status-dot"></span> PRIVATE / OFFLINE</span><button aria-label="Open settings" class="round-btn" onclick="go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.9 1.9 0 0 0 .4 2.1l-1.7 1.7a1.9 1.9 0 0 0-2.1-.4c-.5.3-.8.8-.8 1.4v1h-2.4v-1c0-.6-.4-1.1-.9-1.3a1.9 1.9 0 0 0-2.1.3l-1.7-1.7a1.9 1.9 0 0 0 .4-2.1c-.3-.5-.8-.8-1.4-.8H6v-2.4h1c.6 0 1.1-.4 1.3-.9a1.9 1.9 0 0 0-.3-2.1l1.7-1.7a1.9 1.9 0 0 0 2.1.4c.5-.3.8-.8.8-1.4V5h2.4v1c0 .6.4 1.1.9 1.3a1.9 1.9 0 0 0 2.1-.3l1.7 1.7a1.9 1.9 0 0 0-.4 2.1c.3.5.8.8 1.4.8H22V14h-1c-.6 0-1.1.4-1.3.9Z" transform="translate(-1 -1) scale(.95)"/></svg></button></div>
 </header>
 <main>
@@ -298,10 +309,10 @@ nav button{min-width:0;overflow-wrap:anywhere}
 <div class="field"><label for="trainPlan">Training plan</label><select id="trainPlan" onchange="switchPlan(this.value)"></select></div>
 <div><span class="slot-mini-label">Month</span><div class="month-nav"><button class="btn" onclick="changeLogMonth(-1)" aria-label="Previous training month">‹</button><strong id="logMonth"></strong><button class="btn" onclick="changeLogMonth(1)" aria-label="Next training month">›</button></div></div>
 <div><span class="slot-mini-label">Training day</span><div id="trainingDays" class="day-tabs"></div></div>
-<div><span class="slot-mini-label">Session</span><div id="sessionTabs" class="session-tabs"></div></div>
-<p class="logbook-help">Switch days or sessions anytime. Every entry saves automatically.</p>
+<div><div class="session-heading"><span class="slot-mini-label">Sessions</span><button id="manageSessionsButton" class="btn small" onclick="manageSessions()">Manage</button></div><div id="sessionTabs" class="session-tabs"></div></div>
+<p class="logbook-help">Each session is a separate workout. Tap + to add one, or Manage to remove one.</p>
 </div>
-<div id="noWorkout" class="card empty hide"><strong>Choose a training day or create a workout.</strong><button class="btn full" style="margin-top:12px" onclick="newLogWorkout()">＋ New workout</button></div>
+<div id="noWorkout" class="card empty hide"><strong id="noWorkoutMessage">Choose a training day or create a workout.</strong><button id="noWorkoutButton" class="btn full" style="margin-top:12px" onclick="newLogWorkout()">＋ New workout</button></div>
 <div id="trainBody">
 <div class="slot-label" id="slotLabel"></div>
 <div class="card session-form"><div class="session-fields"><div class="field"><label for="wName">Workout name</label><input id="wName" placeholder="Upper" oninput="updateDraft('name',this.value)"></div><div class="field"><label for="wDate">Date</label><input type="date" id="wDate" onchange="updateDraft('date',this.value)"></div></div><details><summary>Notes and bodyweight (optional)</summary><div class="field"><label for="wBodyweight">Bodyweight (same unit as workout)</label><input id="wBodyweight" type="number" step="any" min="0" inputmode="decimal" placeholder="Optional" oninput="updateDraft('bodyweight',this.value)"></div><textarea rows="2" id="wNotes" placeholder="Notes" oninput="updateDraft('notes',this.value)"></textarea></details></div>
@@ -319,7 +330,7 @@ nav button{min-width:0;overflow-wrap:anywhere}
 <section id="progress" class="page hide"><div class="page-head"><h1>Progress</h1><p>Review your strength, volume and personal records.</p></div><div class="card"><div class="section-heading" style="margin:0 0 9px"><h2>Exercise analysis</h2><span class="pill neutral">STRENGTH</span></div><div class="field"><label for="progressExercise">Choose an exercise</label><select id="progressExercise" onchange="renderProgress()"></select></div><div class="actions"><button class="btn small" onclick="if($('progressExercise').value)openExerciseHistory($('progressExercise').value)">Full exercise history</button><button class="btn small" onclick="openLibrary()">Exercise library</button></div><div id="progressContent"></div></div><div class="section-heading"><h2>Training volume</h2><small>Recent sessions</small></div><div class="card" id="volumeChart"></div><div class="section-heading"><h2>Personal records</h2><small>Estimated strength</small></div><div class="card" id="prList"></div></section>
 <section id="programs" class="page hide"><div class="page-head"><h1>Training plans</h1><p>Build your training days. Open a day to log its current monthly session.</p></div><div class="card"><div class="field"><label for="programPlan">Active training plan</label><div class="logbook-plan-actions"><select id="programPlan" onchange="switchPlan(this.value)"></select><button class="btn small" onclick="editPlan()">Edit</button></div></div><button class="btn full" onclick="createPlan()">＋ New training plan</button></div><div class="section-heading"><h2>Training days</h2></div><div id="programList"></div><button class="btn full primary" style="margin-top:12px" onclick="addTemplate()">＋ Add training day</button><button class="btn full" style="margin-top:12px" onclick="openLibrary()">Exercise library · rename / link histories</button></section>
 <section id="settings" class="page hide"><div class="page-head"><h1>Settings</h1><p>Appearance, preferences and backups.</p></div><div class="card"><h2>Look & feel</h2><div class="field"><label for="theme">Accent color</label><select id="theme" onchange="changeTheme()"><option value="acid">Electric lime</option><option value="ice">Arctic blue</option><option value="rose">Soft rose</option></select></div><div class="field"><label for="unit">Weight unit</label><select id="unit" onchange="changeUnit()"><option value="kg">Kilograms (kg)</option><option value="lb">Pounds (lb)</option></select><p class="muted">New workouts use the selected unit. Existing workouts retain their original units and numbers.</p></div></div><div class="card"><h2>Exercises</h2><p class="muted">Rename movements or link old names to preserve one continuous exercise history.</p><button class="btn full" onclick="openLibrary()">Manage exercise library</button></div><div class="card"><h2>Keep your progress safe</h2><p class="muted">Your sessions are stored locally in this browser or file viewer. Documents by Readdle might not preserve this storage when opening local HTML files. Keep an external backup.</p><div class="actions data-actions" style="margin:18px 0"><button class="btn primary" onclick="exportJSON()">↓ Backup JSON</button><button class="btn" onclick="exportCSV()">↓ Export CSV</button></div><div class="field"><label for="importFile">Restore from backup (JSON)</label><input type="file" id="importFile" accept=".json,application/json,text/plain" onchange="importJSON(event)"></div><div class="info-banner">Want to bring in your original IRONLOG or Workout Log PR data? Use its export and import the backup here. Local browser migration is also supported when both versions share storage.</div><button class="btn full ghost" style="margin-top:12px" onclick="migrateLocal()">↺ Detect older app data</button>
-<details class="portable-backup"><summary>Alternative: Copy / paste a text backup</summary><p class="muted">Use this when Documents doesn't allow JSON downloads. Copy the entire text to Notes or another safe location.</p><button class="btn full" onclick="showTextBackup()">Generate text backup</button><textarea id="textBackup" rows="5" readonly aria-label="Text backup" placeholder="Your backup text will appear here" style="margin-top:10px;font-size:12px"></textarea><button class="btn small" style="margin-top:7px" onclick="copyTextBackup()">Copy backup text</button><div class="field"><label for="pasteBackup">Restore from pasted text</label><textarea id="pasteBackup" rows="4" placeholder="Paste saved JSON here" style="font-size:12px"></textarea></div><button class="btn full ghost" onclick="restoreTextBackup()">Restore pasted backup</button></details></div><div class="card"><h2>Reset studio</h2><p class="muted">Permanently removes workouts, training templates, and draft from this app. Export your backup first.</p><button class="btn danger full" onclick="erase()">Delete all studio data</button></div><div class="muted" style="text-align:center;padding:18px">IRONLOG STUDIO · v4.0.3<br>Made for the discipline. No cloud account required.</div></section>
+<details class="portable-backup"><summary>Alternative: Copy / paste a text backup</summary><p class="muted">Use this when Documents doesn't allow JSON downloads. Copy the entire text to Notes or another safe location.</p><button class="btn full" onclick="showTextBackup()">Generate text backup</button><textarea id="textBackup" rows="5" readonly aria-label="Text backup" placeholder="Your backup text will appear here" style="margin-top:10px;font-size:12px"></textarea><button class="btn small" style="margin-top:7px" onclick="copyTextBackup()">Copy backup text</button><div class="field"><label for="pasteBackup">Restore from pasted text</label><textarea id="pasteBackup" rows="4" placeholder="Paste saved JSON here" style="font-size:12px"></textarea></div><button class="btn full ghost" onclick="restoreTextBackup()">Restore pasted backup</button></details></div><div class="card"><h2>Reset studio</h2><p class="muted">Permanently removes workouts, training templates, and draft from this app. Export your backup first.</p><button class="btn danger full" onclick="erase()">Delete all studio data</button></div><div class="muted" style="text-align:center;padding:18px">IRONLOG STUDIO · v4.0.4<br>Made for the discipline. No cloud account required.</div></section>
 </main>
 <nav aria-label="Main navigation">
 <button id="nav-home" class="active" onclick="go('home')" aria-label="Dashboard"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Home</button>
@@ -805,6 +816,44 @@ function templateForSession(s){
 }
 function slotSessions(templateId,period){return data.sessions.filter(s=>s.templateId===templateId&&s.period===period);}
 function freeSlot(templateId,period,start=1){const used=new Set(slotSessions(templateId,period).map(s=>Number(s.sessionNumber)));let n=Math.max(1,Number(start)||1);while(used.has(n))n++;return n;}
+function scheduleKey(templateId,period){return JSON.stringify([String(templateId),String(period)]);}
+function cleanSessionNumbers(values){return [...new Set((values||[]).filter(validSlot).map(Number))].sort((a,b)=>a-b);}
+function sessionNumbers(templateId,period){
+ const t=data.templates.find(x=>x.id===templateId);
+ if(!t||!validPeriod(period))return [];
+ const existing=cleanSessionNumbers(slotSessions(templateId,period).map(s=>s.sessionNumber));
+ const key=scheduleKey(templateId,period),saved=data.sessionLayouts?.[key];
+ if(Array.isArray(saved))return cleanSessionNumbers([...saved,...existing]);
+ // Preserve the pre-update set of visible slots. For customized months, never
+ // reintroduce removed default slots; other months continue using plan defaults.
+ const plan=data.plans.find(x=>x.id===t.planId)||defaultPlan();
+ const max=Math.max(Number(plan?.sessionsPerMonth)||4,...existing,0);
+ return cleanSessionNumbers(Array.from({length:Math.min(999,max)},(_,i)=>i+1));
+}
+function setSessionNumbers(templateId,period,numbers){
+ if(!data.sessionLayouts||typeof data.sessionLayouts!=='object'||Array.isArray(data.sessionLayouts))data.sessionLayouts={};
+ data.sessionLayouts[scheduleKey(templateId,period)]=cleanSessionNumbers(numbers);
+}
+function ensureSessionNumber(templateId,period,n){
+ const numbers=sessionNumbers(templateId,period);if(!numbers.includes(Number(n)))setSessionNumbers(templateId,period,[...numbers,Number(n)]);
+}
+function nextSessionNumber(templateId,period){
+ const numbers=sessionNumbers(templateId,period),max=Math.max(0,...numbers);
+ if(max<999)return max+1;
+ for(let i=1;i<=999;i++)if(!numbers.includes(i))return i;
+ return null;
+}
+function selectedTrainingDay(){return planDays().find(x=>x.t.id===data.logbook.templateId)?.t||planDays()[0]?.t||null;}
+function selectTrainingDay(t,period,preferred){
+ if(!t||!validPeriod(period))return;
+ const numbers=sessionNumbers(t.id,period);
+ const n=numbers.includes(Number(preferred))?Number(preferred):numbers[0];
+ if(n){openLogSlot(t.id,period,n);return;}
+ // Zero sessions is a valid selection. Never recreate a removed slot on navigation.
+ syncActive();data.draft=emptyWorkout();data.activeWorkoutId=null;
+ data.logbook.planId=t.planId;data.logbook.templateId=t.id;data.logbook.period=period;data.logbook.sessionNumber=1;
+ timerStop();save();go('train');
+}
 let initializedData=null;
 function initializeLogbook(){
  if(initializedData===data)return;
@@ -815,6 +864,7 @@ function initializeLogbook(){
  data.plans=Array.isArray(data.plans)&&data.plans.length?data.plans:[{id:'plan-main',name:'My training plan',sessionsPerMonth:4}];
  for(const p of data.plans){p.id=p.id||uid();p.sessionsPerMonth=Math.max(1,Math.min(12,Number(p.sessionsPerMonth)||4));}
  data.logbook=data.logbook&&typeof data.logbook==='object'?data.logbook:{};
+ data.sessionLayouts=data.sessionLayouts&&typeof data.sessionLayouts==='object'&&!Array.isArray(data.sessionLayouts)?data.sessionLayouts:{};
  if(!data.plans.some(p=>p.id===data.logbook.planId))data.logbook.planId=data.plans[0].id;
  if(!validPeriod(data.logbook.period))data.logbook.period=today().slice(0,7);
  if(!validSlot(data.logbook.sessionNumber))data.logbook.sessionNumber=1;
@@ -906,24 +956,24 @@ mkEx=function(name,period=null){
 };
 function openLogSlot(templateId,period,n){
  const t=data.templates.find(x=>x.id===templateId);if(!t||!validPeriod(period)||!validSlot(n))return;
- n=Number(n);syncActive();
+ n=Number(n);syncActive();ensureSessionNumber(t.id,period,n);
  let s=slotSessions(t.id,period).find(w=>Number(w.sessionNumber)===n);
  if(!s){s={id:uid(),templateId:t.id,planId:t.planId,period,sessionNumber:n,name:t.name,date:periodDefaultDate(period,n),unit:data.unit,notes:'',status:'open',exercises:t.exercises.map(x=>mkEx(x,period))};data.sessions.push(s);}
  selectExisting(s);
 }
 function suggestedSession(t,period){
- const list=slotSessions(t.id,period);
- const open=list.filter(x=>x.status!=='complete').sort((a,b)=>Number(b.sessionNumber)-Number(a.sessionNumber))[0];if(open)return Number(open.sessionNumber);
- return freeSlot(t.id,period);
+ const numbers=sessionNumbers(t.id,period),list=slotSessions(t.id,period);
+ const open=list.filter(x=>x.status!=='complete'&&numbers.includes(Number(x.sessionNumber))).sort((a,b)=>Number(b.sessionNumber)-Number(a.sessionNumber))[0];if(open)return Number(open.sessionNumber);
+ return numbers.find(n=>!list.some(x=>Number(x.sessionNumber)===n))||numbers.at(-1)||null;
 }
 startTemplate=function(i){
  const t=data.templates[i];if(!t)return;
  const period=validPeriod(data.logbook.period)?data.logbook.period:today().slice(0,7);
  // The Home and Plan shortcuts open the next or unfinished slot, never replace another workout.
  const current=activeWorkout(),n=current?.templateId===t.id&&current.period===period&&current.status!=='complete'?current.sessionNumber:suggestedSession(t,period);
- openLogSlot(t.id,period,n);
+ selectTrainingDay(t,period,n);
 };
-function changeDay(id){if(!id)return;openLogSlot(id,data.logbook.period,data.logbook.sessionNumber||1);}
+function changeDay(id){const t=data.templates.find(x=>x.id===id);if(t)selectTrainingDay(t,data.logbook.period,data.logbook.sessionNumber||1);}
 function changeLogMonth(delta){
  const d=new Date(data.logbook.period+'-01T12:00:00');d.setMonth(d.getMonth()+delta);
  setLogMonth(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'));
@@ -932,17 +982,17 @@ function setLogMonth(period){
  if(!validPeriod(period))return;
  data.logbook.period=period;
  const day=planDays().find(x=>x.t.id===data.logbook.templateId)?.t||planDays()[0]?.t;
- if(day)openLogSlot(day.id,period,data.logbook.sessionNumber||1);else {save();render();}
+ if(day)selectTrainingDay(day,period,data.logbook.sessionNumber||1);else {save();render();}
 }
 function pickLogSession(n){
  const t=planDays().find(x=>x.t.id===data.logbook.templateId)?.t||planDays()[0]?.t;
- if(t)openLogSlot(t.id,data.logbook.period,n);
+ if(t&&sessionNumbers(t.id,data.logbook.period).includes(Number(n)))openLogSlot(t.id,data.logbook.period,n);
 }
 function switchPlan(id){
  if(!data.plans.some(x=>x.id===id))return;
  syncActive();data.draft=emptyWorkout();data.activeWorkoutId=null;data.logbook.planId=id;data.logbook.templateId=planDays(id)[0]?.t.id||null;data.logbook.sessionNumber=1;
  // Preserve the previous workout even when the plan has no training days.
- if(document.getElementById('train')&&!$('train').classList.contains('hide')&&data.logbook.templateId)openLogSlot(data.logbook.templateId,data.logbook.period,1);
+ if(document.getElementById('train')&&!$('train').classList.contains('hide')&&data.logbook.templateId)selectTrainingDay(selectedTrainingDay(),data.logbook.period,1);
  else {save();render();}
 }
 function createPlan(){
@@ -958,7 +1008,7 @@ function editPlan(){
 }
 function newLogWorkout(){
  const current=activeWorkout(),t=current&&data.templates.find(t=>t.id===current.templateId)||planDays().find(x=>x.t.id===data.logbook.templateId)?.t||planDays()[0]?.t;
- if(t){const existing=slotSessions(t.id,data.logbook.period);const n=Math.max(defaultPlan().sessionsPerMonth,...existing.map(x=>Number(x.sessionNumber)||0))+1;openLogSlot(t.id,data.logbook.period,n);return;}
+ if(t){const n=nextSessionNumber(t.id,data.logbook.period);if(!n)return toast('No more session numbers available');openLogSlot(t.id,data.logbook.period,n);return;}
  askStudio({title:'New workout',confirm:'Create workout',fields:[{key:'name',label:'Workout name',value:'Workout'}]},v=>{if(!v.name.trim())return false;const s={id:uid(),name:v.name.trim(),date:today(),period:today().slice(0,7),notes:'',status:'open',unit:data.unit,exercises:[]};data.sessions.push(s);selectExisting(s);});
 }
 function openTraining(){
@@ -970,15 +1020,66 @@ repeatSession=function(id){
  const s=v3Session(id);if(!s)return;
  const period=today().slice(0,7),t=data.templates.find(t=>t.id===s.templateId);
  const copy={id:uid(),name:s.name,date:today(),period,notes:'',status:'open',unit:data.unit,exercises:s.exercises.map(e=>({...clone(e),id:uid(),sets:e.sets.map(()=>freshSet())}))};
- if(t){copy.templateId=t.id;copy.planId=t.planId;copy.sessionNumber=freeSlot(t.id,period);}
+ if(t){
+  const used=new Set(slotSessions(t.id,period).map(x=>Number(x.sessionNumber)));
+  const n=sessionNumbers(t.id,period).find(n=>!used.has(n))||nextSessionNumber(t.id,period);
+  if(!n)return toast('No more session numbers available');
+  ensureSessionNumber(t.id,period,n);copy.templateId=t.id;copy.planId=t.planId;copy.sessionNumber=n;
+ }
  data.sessions.push(copy);selectExisting(copy);toast('New workout created. Previous entries are intact.');
 };
 finish=function(){
  const s=activeWorkout();if(!s||!s.exercises.some(e=>e.sets.some(z=>Number(z.reps)>0)))return toast('Enter reps before marking complete');
  s.status='complete';if(!s.name.trim())s.name='Workout';timerStop();if(save()){render();toast('Workout marked complete. You can still edit it.');}
 };
+function manageSessions(){
+ const t=selectedTrainingDay();if(!t)return toast('Add a training day first');
+ const period=data.logbook.period,numbers=sessionNumbers(t.id,period),records=slotSessions(t.id,period);
+ const args='decodeURIComponent('+queryArg(t.id)+'),decodeURIComponent('+queryArg(period)+')';
+ const rows=numbers.map(n=>{
+  const w=records.find(s=>Number(s.sessionNumber)===n),logged=w&&hasWorkoutData(w);
+  const desc=logged?(w.status==='complete'?'Completed':'Logged')+' · '+fmtDate(w.date)+' · '+nsets(w)+' sets':'Empty session';
+  return `<div class="session-manager-row"><div><strong>Session ${n}</strong><span class="muted">${esc(desc)}</span></div><button class="btn small danger" onclick="removeManagedSession(${args},${n})" aria-label="Remove session ${n}">Remove</button></div>`;
+ }).join('')||'<div class="empty">No sessions yet. Add one whenever you train.</div>';
+ showV3Sheet('Manage sessions',`<p class="sheet-info">${esc(t.name)} · ${esc(monthText(period))}</p><p class="muted">Only this training day and month are affected. Other sessions keep their numbers and workout data.</p><div id="sessionManagerList">${rows}</div><div class="session-manager-actions"><button class="btn primary" onclick="closeV3Sheet();newLogWorkout()">＋ Add session</button><button class="btn" onclick="closeV3Sheet()">Done</button></div>`);
+}
+function eraseSessionSlot(templateId,period,n,resume=false){
+ n=Number(n);if(!sessionNumbers(templateId,period).includes(n))return false;
+ syncActive();
+ const removed=slotSessions(templateId,period).filter(s=>Number(s.sessionNumber)===n);
+ const ids=new Set(removed.map(s=>String(s.id)));
+ const wasActive=ids.has(String(data.activeWorkoutId));
+ const numbers=sessionNumbers(templateId,period).filter(x=>x!==n);
+ // Clear the active draft first so autosave cannot resurrect a deleted record.
+ if(wasActive){data.draft=emptyWorkout();data.activeWorkoutId=null;timerStop();}
+ data.sessions=data.sessions.filter(s=>!ids.has(String(s.id)));
+ setSessionNumbers(templateId,period,numbers);
+ const selected=data.logbook.templateId===templateId&&data.logbook.period===period;
+ if(selected&&!activeWorkout())data.logbook.sessionNumber=numbers[0]||1;
+ if(wasActive&&resume&&selected){
+  const t=data.templates.find(x=>x.id===templateId);
+  const nearest=numbers.slice().sort((a,b)=>Math.abs(a-n)-Math.abs(b-n)||a-b)[0];
+  if(t)selectTrainingDay(t,period,nearest);else {save();render();}
+ }else {save();render();}
+ return true;
+}
+function removeManagedSession(templateId,period,n){
+ const t=data.templates.find(x=>x.id===templateId);if(!t||!sessionNumbers(templateId,period).includes(Number(n)))return;
+ const w=slotSessions(templateId,period).find(s=>Number(s.sessionNumber)===Number(n));
+ const apply=()=>{if(eraseSessionSlot(templateId,period,n,true)){toast('Session '+n+' removed');manageSessions();}};
+ if(w&&hasWorkoutData(w)){
+  askStudio({title:'Delete session '+n+'?',message:'This permanently deletes the recorded sets and notes in this session ('+t.name+' · '+fmtDate(w.date)+'). Other workouts remain unchanged. Export a backup first if unsure.',confirm:'Delete session',danger:true},apply);
+ }else apply();
+}
 function deleteWorkout(id){
- const s=v3Session(id);if(!s)return;askStudio({title:'Delete this workout?',message:'Only '+(s.name||'this workout')+' on '+fmtDate(s.date)+' will be removed. Other sessions and the training day stay intact.',confirm:'Delete workout',danger:true},()=>{
+ const s=v3Session(id);if(!s)return;
+ const t=data.templates.find(x=>x.id===s.templateId);
+ if(t&&validPeriod(s.period)&&validSlot(s.sessionNumber)){
+  askStudio({title:'Delete session '+s.sessionNumber+'?',message:'Only this workout ('+s.name+' · '+fmtDate(s.date)+') and its slot will be permanently removed. Other sessions and the training day stay intact.',confirm:'Delete session',danger:true},()=>{
+   eraseSessionSlot(t.id,s.period,Number(s.sessionNumber),false);go('history');toast('Session deleted');
+  });return;
+ }
+ askStudio({title:'Delete this workout?',message:'Only '+(s.name||'this workout')+' on '+fmtDate(s.date)+' will be removed. Other sessions and the training day stay intact.',confirm:'Delete workout',danger:true},()=>{
   if(String(data.activeWorkoutId)===String(id)){data.draft=emptyWorkout();data.activeWorkoutId=null;timerStop();}
   data.sessions=data.sessions.filter(x=>String(x.id)!==String(id));save();go('history');toast('Workout deleted');
  });
@@ -1086,15 +1187,15 @@ reorderDraft=function(){
  orderSheet({kind:'draft',items:[...data.draft.exercises],match});
 };
 function renderSelectors(){
- const p=defaultPlan(),d=activeWorkout(),days=planDays(),t=days.find(x=>x.t.id===data.logbook.templateId)?.t;
+ const p=defaultPlan(),d=activeWorkout(),days=planDays(),t=selectedTrainingDay();
  const opts=data.plans.map(x=>`<option value="${esc(x.id)}" ${x.id===p.id?'selected':''}>${esc(x.name)}</option>`).join('');
  $('trainPlan').innerHTML=opts;$('programPlan').innerHTML=opts;
  $('logMonth').textContent=monthText(data.logbook.period);
- $('trainingDays').innerHTML=days.map(({t:x})=>`<button class="day-tab ${d?.templateId===x.id?'active':''}" onclick="changeDay(decodeURIComponent(${queryArg(x.id)}))">${esc(x.name)}</button>`).join('')||'<button class="day-tab" onclick="go(\'programs\')">＋ Add training day</button>';
+ $('trainingDays').innerHTML=days.map(({t:x})=>`<button class="day-tab ${t?.id===x.id?'active':''}" onclick="changeDay(decodeURIComponent(${queryArg(x.id)}))">${esc(x.name)}</button>`).join('')||'<button class="day-tab" onclick="go(\'programs\')">＋ Add training day</button>';
  const slots=t?slotSessions(t.id,data.logbook.period):[];
- const max=Math.max(p.sessionsPerMonth||4,...slots.map(x=>Number(x.sessionNumber)||0),Number(data.logbook.sessionNumber)||1);
- const extra=Math.min(max,99);
- $('sessionTabs').innerHTML=Array.from({length:extra},(_,i)=>i+1).map(n=>{
+ const numbers=t?sessionNumbers(t.id,data.logbook.period):[];
+ $('manageSessionsButton').disabled=!t;
+ $('sessionTabs').innerHTML=numbers.map(n=>{
   const saved=slots.find(s=>Number(s.sessionNumber)===n),active=d?.templateId===t?.id&&d?.period===data.logbook.period&&d?.sessionNumber===n;
   return `<button class="session-tab ${active?'active':''} ${saved?.status==='complete'?'completed':saved&&hasWorkoutData(saved)?'logged':''}" aria-label="Session ${n}${saved?.status==='complete'?', complete':saved&&hasWorkoutData(saved)?', logged':''}" onclick="pickLogSession(${n})"><span>${n}</span>${saved?.status==='complete'?'<small>✓</small>':saved&&hasWorkoutData(saved)?'<small>•</small>':''}</button>`;
  }).join('')+`<button class="session-tab add-slot" onclick="newLogWorkout()" aria-label="New session">＋</button>`;
@@ -1104,6 +1205,8 @@ function renderSelectors(){
  $('wBodyweight').value=d?.bodyweight??'';
  $('trainBody').classList.toggle('hide',!d);
  $('noWorkout').classList.toggle('hide',!!d);
+ $('noWorkoutMessage').textContent=t&&!numbers.length?'No sessions for this training day and month. Add one whenever you train.':'Choose a training day or create a workout.';
+ $('noWorkoutButton').textContent=t?'＋ Add session':'＋ New workout';
 }
 renderExercises=function(){
  const d=activeWorkout();
@@ -1126,7 +1229,7 @@ render=function(){
  $('homeSubtitle').textContent=d?(d.name||'Workout')+(d.sessionNumber?' · Session '+d.sessionNumber:'')+(d.status==='complete'?' · Completed':' · Auto-saved'):'Choose your training day. Entries save automatically.';
  $('homeTrain').textContent=d?'Open log →':'Open workout →';$('homeTrain').onclick=openTraining;
  $('quickPlanLabel').textContent=currentPlanName();$('mSessions').textContent=fmt(n);
- $('templateButtons').innerHTML=days.map(({t,i})=>`<button class="template-tile" onclick="startTemplate(${i})"><span class="template-name">${esc(t.name)}</span><span class="template-meta">${t.exercises.length} exercises · Session ${suggestedSession(t,data.logbook.period)}</span><span class="template-arrow">›</span></button>`).join('')||'<button class="btn full" onclick="go(\'programs\')">＋ Add a training day</button>';
+ $('templateButtons').innerHTML=days.map(({t,i})=>`<button class="template-tile" onclick="startTemplate(${i})"><span class="template-name">${esc(t.name)}</span><span class="template-meta">${t.exercises.length} exercises · ${suggestedSession(t,data.logbook.period)?'Session '+suggestedSession(t,data.logbook.period):'No sessions'}</span><span class="template-arrow">›</span></button>`).join('')||'<button class="btn full" onclick="go(\'programs\')">＋ Add a training day</button>';
  $('programList').innerHTML=days.map(({t,i})=>`<div class="program-card"><div class="row"><div><h3>${esc(t.name)}</h3><p class="muted">${t.exercises.length} exercises</p></div><button class="btn small primary" onclick="startTemplate(${i})">Open →</button></div><div class="muted">${esc(t.exercises.join(' · '))}</div><div class="actions"><button class="btn small" onclick="editTemplate(${i})">Edit / reorder</button><button class="btn small" onclick="programHistory(decodeURIComponent(${queryArg(t.id)}))">History</button><button class="btn small danger" onclick="deleteTemplate(${i})">Delete</button></div></div>`).join('')||'<div class="card empty">No training days in this plan. Add one below.</div>';
  renderSelectors();
 };
