@@ -17,8 +17,8 @@ const fixture={unit:'kg',theme:'acid',plans:[{id:'qa-plan',name:'My very long cu
 const memory='const qaMemory=new Map([["ironlog-fusion-v1",'+JSON.stringify(JSON.stringify(fixture))+']]);const qaStorage={getItem:k=>qaMemory.get(k)??null,setItem:(k,v)=>qaMemory.set(k,String(v)),removeItem:k=>qaMemory.delete(k),key:i=>[...qaMemory.keys()][i],get length(){return qaMemory.size}};';
 const isolated=source.replaceAll('localStorage','qaStorage').replace('<script>','<script>'+memory);
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
-const testSelector='.logbook-controls,.session-form,.card,.workout,.program-card,.history-controls,.calendar,.v3-panel,.sheet,.studio-modal-panel,.detail-lift,.order-item,.session-card';
-const contentSelector='input,select,textarea,button,.month-nav,.day-tabs,.session-tabs,.field,.session-fields,.setgrid,.detail-metrics,.order-item,.logbook-help,.actions,.slot-label,.session-body,.name-block,.order-name,.sheet-toolbar,.detail-set,.workout-footer,.train-progress';
+const testSelector='.logbook-controls,.session-form,.card,.workout,.program-card,.history-controls,.calendar,.v3-panel,.sheet,.studio-modal-panel,.detail-lift,.order-item,.session-card,.session-manager-row';
+const contentSelector='input,select,textarea,button,.month-nav,.day-tabs,.session-tabs,.field,.session-fields,.setgrid,.detail-metrics,.order-item,.logbook-help,.actions,.slot-label,.session-body,.name-block,.order-name,.sheet-toolbar,.detail-set,.workout-footer,.train-progress,.session-heading,.session-manager-actions';
 const errors=[];
 async function run(width){
  const frame=document.createElement('iframe');frame.title='Layout at '+width+' pixels';frame.style.width=width+'px';frame.style.height='844px';if(width===390)frame.className='preview';
@@ -44,6 +44,10 @@ async function run(width){
  try{
   w.go('home');await check('Home');
   w.go('train');await check('Train');
+  w.manageSessions();await check('Manage sessions');
+  const loggedRow=[...doc.querySelectorAll('.session-manager-row')].find(row=>/Completed|Logged/.test(row.textContent));
+  if(!loggedRow)throw Error('Expected recorded session in test fixture');
+  loggedRow.querySelector('button').click();await check('Delete session confirmation');doc.getElementById('studioModalCancel').click();w.closeV3Sheet();
   w.reorderDraft();await check('Reorder');w.closeV3Sheet();
   w.renameEx(1);await check('Rename');doc.getElementById('studioModalCancel').click();
   w.timerStart(60);await check('Rest timer');w.timerStop();
